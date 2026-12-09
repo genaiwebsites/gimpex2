@@ -1,44 +1,45 @@
 import { Milestone } from "@/types";
 
+// Source: Gimpex Overseas corporate profile (2026). Every entry below is dated in that document.
 export const milestones: Milestone[] = [
   {
-    year: "1997",
-    title: "Business founded in Kolkata",
-    description: "Supplying and commissioning tea processing machinery to Assam and Dooars estates.",
+    year: "1995",
+    title: "Gimpex commences operations",
+    description: "Year of commencement of the Kolkata-based tea machinery business.",
   },
   {
-    year: "1999",
-    title: "Incorporated as Gimpex Overseas Pvt. Ltd.",
-    description: "Registered in West Bengal; first complete machine orders fulfilled and shipped under the Gimpex name.",
+    year: "1996–97",
+    title: "First export order: Uganda",
+    description: "Two CTC tea processing lines and spares supplied to Rwenzori Commodities, Uganda.",
   },
   {
-    year: "2004",
-    title: "First export order: Kenya",
-    description: "CTC machinery commissioned in the Kericho belt. East Africa becomes our largest export market.",
+    year: "1998",
+    title: "Turnkey factory in Zimbabwe",
+    description: "Complete tea factory executed for Katiyo Tea Estates, followed by two CTC lines commissioned at Ha Hoa Tea Factory, Vietnam (1998–99).",
   },
   {
-    year: "2009",
-    title: "ISO 9001 certification",
-    description: "Quality management system certified, with documented inspection at every sourcing, delivery and installation stage.",
+    year: "2000",
+    title: "ISO certification and first SuperScan",
+    description: "First SuperScan colour sorter installed at Dishan Valley, Sri Lanka (February); the company became ISO certified by DNV of the Netherlands (December).",
   },
   {
-    year: "2014",
-    title: "Star Export House recognition",
-    description: "Awarded by the Government of India for sustained export performance.",
+    year: "2005",
+    title: "Star Export House status",
+    description: "Accorded by the Government of India, and an Engineering Export Promotion Council export award. Two CTC lines commissioned in China.",
   },
   {
-    year: "2019",
-    title: "Microwave drying line added",
-    description: "Volumetric tea dryers added to our product range; first installations commissioned in Sri Lanka and Vietnam.",
+    year: "2007",
+    title: "Joint-venture factory in Vietnam",
+    description: "A tea machinery manufacturing factory set up in Vietnam as a joint venture.",
   },
   {
-    year: "2023",
-    title: "500th machine supplied",
-    description: "Cumulative machines supplied and commissioned pass five hundred across four continents.",
+    year: "2013",
+    title: "Pagar Alam Tea Factory, Indonesia",
+    description: "Single largest contract: orthodox and CTC plant supplied, installed and commissioned, with operational training.",
   },
   {
-    year: "Today",
-    title: "Seventeen product lines",
-    description: "A complete catalogue covering every stage of tea processing, sourced from world-class manufacturers and supported worldwide.",
+    year: "2024–26",
+    title: "100 colour sorters in India",
+    description: "40 sets in 2024, 50 in 2025 and 10 in 2026 installed and commissioned in domestic markets.",
   },
 ];

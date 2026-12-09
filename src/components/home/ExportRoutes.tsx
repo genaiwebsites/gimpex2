@@ -96,7 +96,7 @@ export const ExportRoutes: React.FC = () => {
             </div>
             <div className="rv in">
               <p className="lede">
-                Seventy tea companies across four continents run Gimpex equipment on their factory floors today.
+                Machinery supplied to tea producers across Africa, Asia and Oceania, from Kolkata.
               </p>
               {activeRegion && (
                 <div

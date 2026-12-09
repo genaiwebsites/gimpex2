@@ -36,7 +36,7 @@ export const Footer: React.FC = () => {
               />
             </Link>
             <p className="ft-about">
-              ISO 9001-certified Star Export House manufacturing and supplying complete CTC, Green Tea, and Orthodox tea processing lines across four continents.
+              ISO 9001-certified Star Export House manufacturing and supplying CTC, Green Tea, and Orthodox tea processing machinery to producers across Africa, Asia and Oceania.
             </p>
           </div>
 
@@ -54,10 +54,10 @@ export const Footer: React.FC = () => {
             <h5>Machinery</h5>
             <ul>
               <li><Link href="/products/rotorvane">Rotorvane</Link></li>
-              <li><Link href="/products/terman-ctc">Terman CTC</Link></li>
-              <li><Link href="/products/continuous-fermenting-machine">Continuous fermenter</Link></li>
-              <li><Link href="/products/microwave-dryer">Microwave dryer</Link></li>
-              <li><Link href="/products/colour-sorter">Colour sorter</Link></li>
+              <li><Link href="/products/teaman-ctc">Teaman CTC</Link></li>
+              <li><Link href="/products/continuous-fermenting-machine-cfm">Continuous fermenter</Link></li>
+              <li><Link href="/products/microwave-dryer-machine">Microwave dryer</Link></li>
+              <li><Link href="/products/color-sorter">Colour sorter</Link></li>
               <li><Link href="/products/tea-bag-machine">Tea bag machine</Link></li>
             </ul>
           </div>
@@ -89,7 +89,7 @@ export const Footer: React.FC = () => {
         </div>
 
         <div className="ft-bot">
-          <span>© {currentYear} {siteConfig.name} Pvt. Ltd.</span>
+          <span>© {currentYear} {siteConfig.name}</span>
           <span>ISO 9001 · Star Export House · CIN {siteConfig.cin}</span>
           <div className="ft-soc">
             <a

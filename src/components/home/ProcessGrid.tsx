@@ -13,7 +13,7 @@ const stages = [
   {
     num: "STAGE 02",
     title: "Maceration",
-    desc: "Rotorvane and Terman CTC rollers rupture the leaf cell structure and start oxidation.",
+    desc: "Rotorvane and Teaman CTC rollers rupture the leaf cell structure and start oxidation.",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
         <circle cx="8" cy="12" r="4.5" />

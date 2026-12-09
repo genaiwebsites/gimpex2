@@ -4,19 +4,19 @@ const clientNames = [
   "Tata Tea",
   "McLeod Russel",
   "Kenya Tea Development Agency",
-  "Rwanda Mountain Tea",
-  "Eastern Produce Kenya",
+  "Goodricke Group",
+  "Brown & Company",
   "Jay Shree Tea",
   "Finlay Vietnam",
   "PT. Melania",
   "Brooke Bond",
-  "Kanan Devan Hills",
+  "Phuben Tea Co.",
   "Uganda Tea Corporation",
   "Tanganda Tea",
-  "Amalgamated Plantations",
+  "Assam Company",
   "Sotik Tea",
   "Pfunda Tea",
-  "Dhunseri Tea",
+  "Gisovu Tea Company",
 ];
 
 export const ClientMarquee: React.FC = () => {
@@ -26,7 +26,7 @@ export const ClientMarquee: React.FC = () => {
     <section className="strip">
       <div className="container">
         <p className="cap">
-          The Tea Machinery People · Trusted by 150+ tea producers across India, Africa and South-East Asia
+          The Tea Machinery People · Trusted by 66 major clients across India, Africa, Asia and Oceania
         </p>
       </div>
       <div className="mq">

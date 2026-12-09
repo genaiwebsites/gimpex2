@@ -12,7 +12,7 @@ export const JsonLd: React.FC = () => {
         "url": "https://gimpexoverseas.com",
         "logo": "https://gimpexoverseas.com/images/brand/gimpex-overseas-logo-dark.png",
         "description": siteConfig.description,
-        "foundingDate": "1997",
+        "foundingDate": String(siteConfig.established),
         "address": {
           "@type": "PostalAddress",
           "streetAddress": siteConfig.address.street,

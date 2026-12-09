@@ -7,7 +7,7 @@ import { ImageWithFallback } from "@/components/ui/ImageWithFallback";
 
 export const metadata: Metadata = {
   title: "Gallery",
-  description: "Photographs from the Gimpex workshop and client tea factories across four continents.",
+  description: "Photographs of Gimpex machinery and tea-growing regions. Stock scenery is captioned as illustrative.",
 };
 
 export default function GalleryPage() {

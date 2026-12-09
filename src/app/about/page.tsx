@@ -2,13 +2,14 @@ import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { milestones } from "@/data/milestones";
+import { siteConfig } from "@/data/siteConfig";
 import { StatCounter } from "@/components/ui/StatCounter";
 import { CtaBanner } from "@/components/ui/CtaBanner";
 import { ImageWithFallback } from "@/components/ui/ImageWithFallback";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "An enterprise that grew into a global manufacturer and supplier to all major tea producing countries worldwide.",
+  description: "A Kolkata manufacturer and exporter of tea processing machinery since 1995, supplying tea producers across Africa, Asia and Oceania.",
 };
 
 export default function AboutPage() {
@@ -33,10 +34,10 @@ export default function AboutPage() {
                 <span>About</span>
               </div>
               <h1 style={{ maxWidth: "24ch" }}>
-                An enterprise that became a <em>global manufacturer &amp; supplier</em> to all major tea producing countries worldwide.
+                An enterprise that became a <em>global manufacturer &amp; exporter</em> of tea processing machinery.
               </h1>
               <p className="lede">
-                Established 1997 in Kolkata. Today an ISO 9001-certified Star Export House with complete CTC, Green Tea, and Orthodox machinery running in more than twenty countries.
+                Operating from Kolkata since 1995. Today an ISO 9001-certified Star Export House with CTC, Green Tea, and Orthodox machinery supplied to tea producers in twenty countries.
               </p>
             </div>
           </div>
@@ -53,29 +54,29 @@ export default function AboutPage() {
                 <em>could not afford a machine that failed mid-season.</em>
               </p>
               <p className="small">
-                The early work was for Assam and Dooars estates: manufacturing, sourcing and commissioning rollers, troughs and dryers that had to hold through a full flush. The discipline that period demanded still runs the company: manufacture and source with uncompromising precision, test before despatch, commission nothing unproven.
+                Gimpex commenced in 1995, and export orders followed within two years: two CTC lines for Rwenzori Commodities in Uganda (1996–97), a turnkey tea factory for Katiyo Tea Estates in Zimbabwe (1998) and two CTC lines at Ha Hoa in Vietnam (1998–99). In 1999 the company began manufacturing the SuperScan colour sorter for orthodox tea.
               </p>
               <p className="small" style={{ marginTop: "14px" }}>
-                Export began with East Africa in the 2000s. Kenyan and Rwandan factories wanted CTC and Orthodox lines they could maintain locally with simple tooling. From there the order book widened to Sri Lanka, Vietnam, Indonesia, Yunnan and Papua New Guinea.
+                Since then the order book has widened across Africa and Asia: complete CTC lines in Indonesia, China, Myanmar, Sri Lanka, Congo and Vietnam, an orthodox and green tea line for OCIR THE in Rwanda, and, in recent years, Rotorvanes, vibro fluid bed dryers and over a hundred colour sorters.
               </p>
             </div>
           </div>
 
           <div className="statbar rv in" style={{ marginTop: "clamp(36px,4vw,52px)" }}>
             <div>
-              <b><StatCounter value={27} delay={0} /></b>
-              <span>Years of experience</span>
+              <b><StatCounter value={siteConfig.stats.yearsOfExperience} delay={0} /></b>
+              <span>Years in business</span>
             </div>
             <div>
-              <b><StatCounter value={50} suffix="+" delay={100} /></b>
-              <span>Projects completed</span>
+              <b><StatCounter value={siteConfig.stats.exportAwards} delay={100} /></b>
+              <span>EEPC export awards</span>
             </div>
             <div>
-              <b><StatCounter value={150} suffix="+" delay={200} /></b>
-              <span>Tea companies served</span>
+              <b><StatCounter value={siteConfig.stats.majorClients} delay={200} /></b>
+              <span>Major clients</span>
             </div>
             <div>
-              <b><StatCounter value={20} suffix="+" delay={300} /></b>
+              <b><StatCounter value={siteConfig.stats.countriesExportedTo} delay={300} /></b>
               <span>Countries served</span>
             </div>
           </div>
@@ -94,7 +95,7 @@ export default function AboutPage() {
                 </em>
               </h2>
               <p className="lede" style={{ marginTop: "16px" }}>
-                From a single Kolkata floor to installations on four continents.
+                From a Kolkata start in 1995 to machinery installed across Africa, Asia and Oceania.
               </p>
             </div>
             <div className="split-fig imgbox rv in relative">
@@ -106,7 +107,7 @@ export default function AboutPage() {
                 style={{ transform: "scale(1.10)", transformOrigin: "center" }}
                 sizes="(max-width: 980px) 100vw, 50vw"
               />
-              <span className="cap">Leaf sorting &amp; withering · Client works</span>
+              <span className="cap">Illustrative image</span>
             </div>
           </div>
 

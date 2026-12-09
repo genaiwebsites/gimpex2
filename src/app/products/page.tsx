@@ -35,7 +35,7 @@ export default function ProductsPage() {
                 Seventeen machines. <em>One complete line.</em>
               </h1>
               <p className="lede">
-                Sourced from world-class manufacturing partners, factory-calibrated and commissioned on-site by our expert engineering team. Filter by processing stage or browse our complete inventory.
+                Manufactured by Gimpex or supplied as sole distributor or representative, and commissioned on-site. Filter by processing stage or browse our complete inventory.
               </p>
             </div>
           </div>

@@ -10,7 +10,7 @@ const machineryOptions = [
   "Complete CTC line",
   "Complete orthodox line",
   "Rotorvane",
-  "Terman CTC",
+  "Teaman CTC",
   "Continuous fermenting machine",
   "Microwave dryer",
   "Vibro fluid bed dryer",

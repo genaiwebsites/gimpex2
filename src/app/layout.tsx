@@ -41,7 +41,7 @@ export const metadata: Metadata = {
     "Kolkata tea machinery manufacturer",
     "Kolkata tea machinery supplier",
     "rotorvane manufacturer",
-    "terman ctc manufacturer",
+    "teaman ctc manufacturer",
     "continuous fermenting machine",
     "green tea machinery",
     "microwave dryer tea",

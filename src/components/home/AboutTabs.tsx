@@ -21,12 +21,12 @@ interface TabContent {
 
 const tabData: Record<TabKey, TabContent> = {
   who: {
-    eyebrow: "Established 1997 · Kolkata",
+    eyebrow: "Since 1995 · Kolkata",
     badge: "Government of India Star Export House",
-    heading: "Twenty-seven years manufacturing and supplying heavy machinery for the global tea industry.",
+    heading: "Thirty-one years manufacturing and supplying machinery for the global tea industry.",
     leadText:
-      "Gimpex Overseas Pvt. Ltd. is a Kolkata-based manufacturer, authorised supplier and exporter of complete tea processing machinery. Certified under ISO 9001 and recognized as a Star Export House, we manufacture and precision-source processing lines for CTC, Green Tea, and Orthodox manufacture, commissioning them to estates across Kenya, Rwanda, Sri Lanka, Vietnam, Indonesia and beyond.",
-    highlightStat: { number: "27+", label: "Years of global engineering support" },
+      "Gimpex Overseas Pvt. Ltd. is a Kolkata-based manufacturer, authorised supplier and exporter of complete tea processing machinery. Certified under ISO 9001 and recognized as a Star Export House, we manufacture CTC and allied machinery and the SuperScan colour sorter, and supply and commission processing lines for CTC, Green Tea, and Orthodox manufacture to estates across Uganda, Rwanda, Sri Lanka, Vietnam, Indonesia, China and beyond.",
+    highlightStat: { number: "31", label: "Years in business" },
     ctaText: "Explore our story & credentials",
     ctaHref: "/about",
     image: "/images/factory/tea-machinery-commissioning.jpg",
@@ -37,20 +37,20 @@ const tabData: Record<TabKey, TabContent> = {
     badge: "17 Complete Machine Lines",
     heading: "Complete CTC, Green Tea, and Orthodox machinery lines from withering trough to packaged chest.",
     leadText:
-      "From Rotorvanes, Terman CTC rollers and continuous fermenters to microwave dryers, optical colour sorters, and automated tea bag machines. Every single unit is manufactured or sourced from proven global engineering partners, supplied with full OEM documentation, and backed by lifetime replacement parts.",
+      "From Rotorvanes, Teaman CTC machines and continuous fermenters to vibro fluid bed dryers, colour sorters, and workshop machinery for roller sharpening. Gimpex manufactures its CTC and allied machinery and the SuperScan sorter, and supplies selected equipment as sole distributor or representative, with spares and installation support.",
     highlightStat: { number: "17", label: "Full machinery lines available" },
     ctaText: "Browse all 17 machines",
     ctaHref: "/products",
     image: "/images/products/terman-ctc.jpg",
-    imageAlt: "Terman CTC continuous tea processing cutting rollers",
+    imageAlt: "Teaman CTC continuous tea processing cutting rollers",
   },
   how: {
     eyebrow: "Technical Sourcing & Service",
-    badge: "100% On-Site Commissioned",
+    badge: "Installation & Commissioning",
     heading: "Sized to your harvest data, factory-tested, and commissioned by our own engineers.",
     leadText:
-      "We analyze your green leaf throughput, ambient humidity, and estate altitude to match the exact machine specifications for CTC, Green Tea, or Orthodox processing. Every unit undergoes strict quality inspection before dispatch. Our dedicated installation engineers travel to your factory to commission the unit and train your local operators.",
-    highlightStat: { number: "98%", label: "First-run commissioning success" },
+      "We analyze your green leaf throughput, ambient humidity, and estate altitude to match the exact machine specifications for CTC, Green Tea, or Orthodox processing. Gimpex executes installation and commissioning contracts at the customer's factory, including operational training of local staff.",
+    highlightStat: { number: "100", label: "Colour sorters commissioned in India, 2024–26" },
     ctaText: "Get an equipment recommendation",
     ctaHref: "/contact",
     image: "/images/factory/green-leaf-withering-line.jpg",
@@ -58,12 +58,12 @@ const tabData: Record<TabKey, TabContent> = {
   },
   reach: {
     eyebrow: "International Operations",
-    badge: "20+ Producing Nations",
-    heading: "Over 150 tea companies across twenty countries run Gimpex machinery today.",
+    badge: "20 Countries",
+    heading: "Gimpex machinery runs at 66 major clients across twenty countries.",
     leadText:
-      "From KTDA in Kenya and Rwanda Mountain Tea in Central Africa to Tata Tea in Assam, Finlay in Vietnam, and PT. Melania in Indonesia. With over 50 completed turnkey projects, we maintain round-the-clock technical dispatch from our Kolkata headquarters to keep your factory running during peak flushing seasons.",
-    highlightStat: { number: "150+", label: "Tea companies served worldwide" },
-    ctaText: "View our worldwide clientele",
+      "From KTDA in Kenya and Uganda Tea Corporation to Tata Tea in India, Finlay in Vietnam, and PT. Melania in Indonesia. Gimpex has supplied complete CTC lines and turnkey factories across Africa and Asia since 1996, and spares and service from its Kolkata office.",
+    highlightStat: { number: "66", label: "Major clients" },
+    ctaText: "View our clients",
     ctaHref: "/clients",
     image: "/images/hero/tea-machinery-plant-hero.jpg",
     imageAlt: "Global tea processing machinery installation in high-capacity plant",

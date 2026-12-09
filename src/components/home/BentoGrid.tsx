@@ -1,5 +1,6 @@
 import React from "react";
 import { ImageWithFallback } from "@/components/ui/ImageWithFallback";
+import { siteConfig } from "@/data/siteConfig";
 
 export const BentoGrid: React.FC = () => {
   return (
@@ -13,7 +14,7 @@ export const BentoGrid: React.FC = () => {
             unoptimized
             sizes="(max-width: 980px) 50vw, 25vw"
           />
-          <span className="cap">Withering line · Supplied plant</span>
+          <span className="cap">Withering line · Illustrative image</span>
         </div>
 
         <div className="bcell card">
@@ -22,10 +23,10 @@ export const BentoGrid: React.FC = () => {
               <path d="M7 17L17 7M8 7h9v9" />
             </svg>
           </span>
-          <span className="num">27</span>
+          <span className="num">{siteConfig.stats.yearsOfExperience}</span>
           <h4>Years in machinery manufacturing & supply</h4>
           <p>
-            Manufacturing, supplying and commissioning tea processing machinery since 1997, with complete lines still in service and supported.
+            Manufacturing, supplying and commissioning tea processing machinery since 1995.
           </p>
         </div>
 
@@ -37,7 +38,7 @@ export const BentoGrid: React.FC = () => {
             unoptimized
             sizes="(max-width: 980px) 50vw, 25vw"
           />
-          <span className="cap">Processing line · Client estate</span>
+          <span className="cap">Processing line · Illustrative image</span>
         </div>
 
         <div className="bcell card lime">
@@ -46,10 +47,10 @@ export const BentoGrid: React.FC = () => {
               <path d="M7 17L17 7M8 7h9v9" />
             </svg>
           </span>
-          <span className="num">98%</span>
-          <h4>On-time commissioning</h4>
+          <span className="num">5</span>
+          <h4>EEPC export promotion awards</h4>
           <p>
-            Machinery precision-manufactured and factory-tested, handed over to your estate on schedule, every time.
+            Awarded by the Engineering Export Promotion Council of India in 2005, 2006, 2010, 2016 and 2019.
           </p>
         </div>
       </div>

@@ -76,6 +76,11 @@ export default function ContactPage() {
                         {siteConfig.contact.phone}
                       </a>
                     </div>
+                    <div className="vl">
+                      {siteConfig.contact.landlines.join(" / ")}
+                      <br />
+                      Fax {siteConfig.contact.fax}
+                    </div>
                   </div>
                 </div>
 

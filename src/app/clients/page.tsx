@@ -7,7 +7,7 @@ import { ImageWithFallback } from "@/components/ui/ImageWithFallback";
 
 export const metadata: Metadata = {
   title: "Clients",
-  description: "Over 150 tea companies across twenty countries run Gimpex machinery.",
+  description: "66 major clients across twenty countries run Gimpex machinery.",
 };
 
 export default function ClientsPage() {
@@ -31,10 +31,10 @@ export default function ClientsPage() {
                 <span>Clients</span>
               </div>
               <h1>
-                150+ tea companies. <em>Twenty countries.</em>
+                66 major clients. <em>Twenty countries.</em>
               </h1>
               <p className="lede">
-                From KTDA in Kenya to Tata Tea in Assam: the estates and factories running Gimpex machinery today.
+                From KTDA in Kenya to Tata Tea in India: the estates and factories that have chosen Gimpex machinery.
               </p>
             </div>
           </div>

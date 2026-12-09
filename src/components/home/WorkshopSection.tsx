@@ -27,9 +27,8 @@ export const WorkshopSection: React.FC = () => {
               </em>
             </h2>
             <p className="lede" style={{ marginTop: "18px" }}>
-              Gimpex Overseas Pvt. Ltd. manufactures and collaborates with world-class engineering partners to bring you
-              proven, high-performance CTC, Green Tea, and Orthodox tea processing machinery, sized to your needs,
-              factory-tested, and commissioned at your estate by our own team.
+              Gimpex Overseas Pvt. Ltd. manufactures CTC and allied tea machinery and supplies selected equipment as sole distributor
+              or representative, sized to your needs and commissioned at your estate.
             </p>
 
             <div className="fcards">
