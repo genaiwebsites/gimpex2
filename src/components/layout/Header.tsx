@@ -13,13 +13,19 @@ interface HeaderProps {
   isSolid?: boolean;
 }
 
-export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
+const HERO_ROUTES = new Set(["/", "/about", "/products", "/clients", "/gallery", "/contact"]);
+
+export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu, isSolid = false }) => {
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
+  const normalizedPath = (pathname || "/").replace(/\/+$/, "") || "/";
+  const hasHero = HERO_ROUTES.has(normalizedPath);
+  const solidMode = isSolid || !hasHero;
+  const useDarkBrand = solidMode || scrolled;
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 12);
+      setScrolled(window.scrollY > 24);
     };
 
     handleScroll();
@@ -28,17 +34,21 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
   }, []);
 
   return (
-    <header className={cn("hd", scrolled && "scrolled")}>
+    <header className={cn("hd", solidMode && "solid", scrolled && "scrolled")}>
       <div className="hd-in">
         <Link className="brand" href="/" aria-label={`${siteConfig.fullName} - Home`}>
           <div className="brand-logo-wrap">
             <Image
-              src="/images/brand/gimpex-overseas-logo-dark.png"
+              src={
+                useDarkBrand
+                  ? "/images/brand/gimpex-overseas-logo-dark.png"
+                  : "/images/brand/gimpex-overseas-logo-white.png"
+              }
               alt="Gimpex Overseas Pvt. Ltd. | Tea Machinery Manufacturers & Suppliers"
               width={185}
               height={40}
               priority
-              className="brand-logo"
+              className={cn("brand-logo", !useDarkBrand && "brand-logo-hero")}
             />
           </div>
         </Link>

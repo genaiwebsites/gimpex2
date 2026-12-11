@@ -367,21 +367,32 @@ p {
   font-weight: 500;
 }
 
-/* Header - Sticky architectural top navigation bar */
+/* Header - Integrated overlay navigation transitioning cleanly on scroll */
 .hd {
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
+  right: 0;
   z-index: 200;
-  background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--line);
-  transition: box-shadow .25s var(--ease-out-quint), background .25s ease;
+  background: linear-gradient(180deg, rgba(9, 15, 26, 0.84) 0%, rgba(9, 15, 26, 0.42) 68%, transparent 100%);
+  border-bottom: 0;
+  transition: background-color .28s ease, box-shadow .28s var(--ease-out-quint);
+}
+
+.hd.scrolled,
+.hd.solid {
+  background: rgba(246, 247, 248, 0.94);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 0;
 }
 
 .hd.scrolled {
-  background: rgba(255, 255, 255, 0.98);
-  box-shadow: 0 4px 20px rgba(11, 25, 44, 0.06);
+  box-shadow: 0 4px 20px rgba(12, 18, 28, 0.06);
+}
+
+.hd.solid ~ main {
+  padding-top: 68px;
 }
 
 .hd-in {
@@ -391,7 +402,13 @@ p {
   padding-inline: var(--gut);
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: clamp(10px, 2vw, 24px);
+  color: #fff;
+  transition: color .22s ease;
+}
+
+.hd.scrolled .hd-in,
+.hd.solid .hd-in {
   color: var(--ink);
 }
 
@@ -408,10 +425,15 @@ p {
 }
 
 .brand-logo {
-  height: 34px;
+  height: clamp(28px, 5vw, 34px);
   width: auto;
-  max-width: 195px;
+  max-width: clamp(148px, 42vw, 195px);
   object-fit: contain;
+  transition: filter .25s ease;
+}
+
+.brand-logo-hero {
+  filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.55)) drop-shadow(0 2px 10px rgba(0, 0, 0, 0.65));
 }
 
 .ft-brand .brand-logo {
@@ -423,7 +445,7 @@ p {
   margin-left: auto;
   display: none;
   align-items: center;
-  gap: 4px;
+  gap: 6px;
 }
 
 @media (min-width: 1000px) {
@@ -433,24 +455,56 @@ p {
 }
 
 .nav a {
-  padding: 8px 14px;
+  position: relative;
+  padding: 10px 12px;
   font-size: 14px;
   font-weight: 500;
-  color: var(--grey);
-  border-radius: var(--r-s);
+  color: rgba(255, 255, 255, 0.78);
   white-space: nowrap;
-  transition: color .18s ease, background-color .18s ease;
+  transition: color .18s ease;
+}
+
+.nav a::after {
+  content: '';
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 2px;
+  height: 2px;
+  background: var(--lime-bright);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform .22s var(--ease-out-quint);
 }
 
 .nav a:hover {
-  color: var(--ink);
-  background: var(--bg);
+  color: #fff;
 }
 
 .nav a.active {
-  color: var(--ink);
-  background: var(--bg-2);
+  color: #fff;
   font-weight: 600;
+}
+
+.nav a.active::after {
+  transform: scaleX(1);
+}
+
+.hd.scrolled .nav a,
+.hd.solid .nav a {
+  color: var(--grey);
+}
+
+.hd.scrolled .nav a::after,
+.hd.solid .nav a::after {
+  background: var(--lime);
+}
+
+.hd.scrolled .nav a:hover,
+.hd.solid .nav a:hover,
+.hd.scrolled .nav a.active,
+.hd.solid .nav a.active {
+  color: var(--ink);
 }
 
 .hd .btn {
@@ -459,19 +513,32 @@ p {
 
 @media (min-width: 1000px) {
   .hd .btn {
-    margin-left: 8px;
+    margin-left: 12px;
   }
 }
 
 .hd .btn-hd {
-  background: var(--green);
-  color: #fff;
+  background: var(--lime);
+  color: var(--ink);
   font-size: 13.5px;
+  font-weight: 600;
   padding: 9px 16px;
   border-radius: var(--r-m);
+  transition: background-color .2s ease, color .2s ease, transform .2s ease;
 }
 
 .hd .btn-hd:hover {
+  background: var(--lime-bright);
+}
+
+.hd.scrolled .btn-hd,
+.hd.solid .btn-hd {
+  background: var(--green);
+  color: #fff;
+}
+
+.hd.scrolled .btn-hd:hover,
+.hd.solid .btn-hd:hover {
   background: var(--green-2);
 }
 
@@ -491,7 +558,15 @@ p {
   display: grid;
   place-items: center;
   border-radius: var(--r-m);
-  background: var(--bg);
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #fff;
+  transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+}
+
+.hd.scrolled .burger,
+.hd.solid .burger {
+  background: var(--bg-2);
   border: 1px solid var(--line);
   color: var(--ink);
 }
@@ -555,20 +630,20 @@ p {
   place-items: center;
 }
 
-/* Hero Section */
+/* Hero Section - Full-bleed integrated under fixed top navigation */
 .hero {
-  padding: var(--top-pad) var(--pad) 0;
+  padding: 0;
 }
 
 .hero-card {
   position: relative;
-  border-radius: var(--r-x);
+  border-radius: 0 0 clamp(18px, 2.2vw, 28px) clamp(18px, 2.2vw, 28px);
   overflow: hidden;
-  min-height: clamp(440px, 54vh, 500px);
+  min-height: clamp(500px, 60vh, 560px);
   display: flex;
   align-items: flex-end;
   background: var(--green);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 0;
   isolation: isolate;
 }
 
@@ -655,6 +730,7 @@ p {
   inset: 0;
   z-index: 2;
   background:
+    linear-gradient(180deg, rgba(9, 15, 26, 0.88) 0%, rgba(9, 15, 26, 0.52) 22%, transparent 46%),
     radial-gradient(ellipse 90% 95% at 5% 55%, var(--hero-color-glow) 0%, transparent 68%),
     linear-gradient(100deg, var(--hero-overlay-left) 0%, var(--hero-overlay-left) 28%, var(--hero-overlay-left-mid) 52%, rgba(0, 0, 0, 0.14) 78%, transparent 100%),
     linear-gradient(0deg, var(--hero-overlay-btm) 0%, rgba(7, 18, 36, 0.56) 34%, transparent 68%);
@@ -666,7 +742,8 @@ p {
   position: relative;
   z-index: 3;
   width: 100%;
-  padding-block: clamp(44px, 5.5vw, 64px);
+  padding-top: calc(68px + clamp(36px, 5vw, 56px));
+  padding-bottom: clamp(44px, 5.5vw, 64px);
   color: #fff;
 }
 
@@ -2136,20 +2213,20 @@ a.bcell.card:hover {
   color: var(--ink);
 }
 
-/* Interior Page Banner - matched height & rhythm with Home Hero */
+/* Interior Page Banner - full-bleed & matched height with Home Hero */
 .pbanner {
-  padding: var(--top-pad) var(--pad) 0;
+  padding: 0;
 }
 
 .pbanner-card {
   position: relative;
-  border-radius: var(--r-x);
+  border-radius: 0 0 clamp(18px, 2.2vw, 28px) clamp(18px, 2.2vw, 28px);
   overflow: hidden;
-  min-height: clamp(440px, 54vh, 500px);
+  min-height: clamp(500px, 60vh, 560px);
   display: flex;
   align-items: flex-end;
   background: var(--green);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 0;
   transition: background 0.4s var(--ease-out-quart);
 }
 
@@ -2181,6 +2258,7 @@ a.bcell.card:hover {
   inset: 0;
   z-index: 2;
   background:
+    linear-gradient(180deg, rgba(9, 15, 26, 0.88) 0%, rgba(9, 15, 26, 0.52) 22%, transparent 46%),
     radial-gradient(ellipse 75% 85% at 10% 45%, var(--pbanner-color-glow) 0%, transparent 65%),
     linear-gradient(105deg, var(--pbanner-grad-1) 0%, var(--pbanner-grad-2) 36%, var(--pbanner-grad-3) 66%, var(--pbanner-grad-4) 100%),
     linear-gradient(0deg, var(--pbanner-grad-bottom) 0%, transparent 60%);
@@ -2192,7 +2270,8 @@ a.bcell.card:hover {
   position: relative;
   z-index: 3;
   width: 100%;
-  padding-block: clamp(44px, 5.5vw, 64px);
+  padding-top: calc(68px + clamp(36px, 5vw, 56px));
+  padding-bottom: clamp(44px, 5.5vw, 64px);
   color: #fff;
 }
 
