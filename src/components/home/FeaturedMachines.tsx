@@ -7,7 +7,7 @@ export const FeaturedMachines: React.FC = () => {
   const featured = products.filter((p) => p.highlighted).slice(0, 6);
 
   return (
-    <section className="sec" style={{ paddingTop: 0 }}>
+    <section className="sec tight">
       <div className="container">
         <div className="sec-hd">
           <div className="rv in">
@@ -23,11 +23,20 @@ export const FeaturedMachines: React.FC = () => {
             </p>
             <Link className="btn btn-line" href="/products">
               <span>View all 17 machines</span>
-              <span className="circ">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M5 12h13M12 5l7 7-7 7" />
-                </svg>
-              </span>
+              <svg
+                className="btn-arr"
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.1"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M5 12h13M12 5l7 7-7 7" />
+              </svg>
             </Link>
           </div>
         </div>

@@ -19,11 +19,6 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, className }) 
     >
       <div className="pcard-fig">
         <span className="tagl">{product.code}</span>
-        <span className="circ-top">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M7 17L17 7M8 7h9v9" />
-          </svg>
-        </span>
 
         {product.image ? (
           /* Real machine photo */
@@ -88,12 +83,38 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, className }) 
 
       <div className="pcard-bd">
         <div className="meta">
-          <span>{product.stageName}</span>
-          <span>{product.badge}</span>
+          <span className="meta-stage">{product.stageName}</span>
+          <span className="meta-badge">{product.badge}</span>
         </div>
         <h3>{product.name}</h3>
         <p>{product.description}</p>
-        <span className="chip">View specification</span>
+        {product.specs && product.specs.length > 0 && (
+          <dl className="pcard-specs">
+            {product.specs.slice(0, 2).map((spec) => (
+              <div key={spec.label} className="pcard-spec-item">
+                <dt className="pcard-spec-k">{spec.label}</dt>
+                <dd className="pcard-spec-v">{spec.value}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+        <div className="pcard-action">
+          <span>View specification</span>
+          <svg
+            className="pcard-arrow"
+            width="15"
+            height="15"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
+        </div>
       </div>
     </Link>
   );

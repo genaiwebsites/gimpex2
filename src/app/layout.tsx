@@ -66,7 +66,7 @@ export const metadata: Metadata = {
     siteName: siteConfig.name,
     images: [
       {
-        url: "/images/hero/tea-machinery-plant-hero.jpg",
+        url: "/images/hero/gimpex-ctc-plant-hero.jpg",
         width: 1200,
         height: 630,
         alt: `${siteConfig.name} Tea Processing Machinery`,
@@ -77,7 +77,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${siteConfig.name} | Tea Processing Machinery Manufacturers & Suppliers`,
     description: siteConfig.description,
-    images: ["/images/hero/tea-machinery-plant-hero.jpg"],
+    images: ["/images/hero/gimpex-ctc-plant-hero.jpg"],
   },
   robots: {
     index: true,
@@ -97,10 +97,8 @@ export default function RootLayout({
       suppressHydrationWarning
       className={`${sora.variable} ${dmSans.variable} ${jetbrainsMono.variable}`}
     >
-      <head>
-        <JsonLd />
-      </head>
       <body>
+        <JsonLd />
         <LayoutShell>{children}</LayoutShell>
       </body>
     </html>

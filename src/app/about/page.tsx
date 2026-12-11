@@ -18,7 +18,7 @@ export default function AboutPage() {
       <section className="pbanner">
         <div className="pbanner-card imgbox rv in relative">
           <ImageWithFallback
-            src="/images/about/about-hero-dark-misty-tea.jpg"
+            src="/images/about/gimpex-misty-tea-estate.jpg"
             alt="Misty highland tea estate slopes and deep green plantations at twilight"
             fill
             priority
@@ -33,11 +33,15 @@ export default function AboutPage() {
                 <span>/</span>
                 <span>About</span>
               </div>
-              <h1 style={{ maxWidth: "24ch" }}>
-                An enterprise that became a <em>global manufacturer &amp; exporter</em> of tea processing machinery.
+              <h1>
+                A Kolkata enterprise.
+                <br />
+                <em>Global tea machinery manufacturer &amp; exporter.</em>
               </h1>
               <p className="lede">
-                Operating from Kolkata since 1995. Today an ISO 9001-certified Star Export House with CTC, Green Tea, and Orthodox machinery supplied to tea producers in twenty countries.
+                Operating from Kolkata since 1995 as an ISO 9001-certified Star Export House.{" "}
+                <br className="hero-br" />
+                Supplying CTC, Green Tea, and Orthodox machinery to producers in twenty countries.
               </p>
             </div>
           </div>
@@ -47,22 +51,36 @@ export default function AboutPage() {
       <section className="sec">
         <div className="container">
           <div className="statement rv in">
-            <span className="eyebrow">Our story</span>
-            <div>
+            <div className="statement-head">
+              <span className="eyebrow">Our story</span>
               <p className="big">
                 Gimpex Overseas Pvt. Ltd. began where trust in machinery usually begins: a solid relationship with the right manufacturers, and customers who{" "}
                 <em>could not afford a machine that failed mid-season.</em>
               </p>
-              <p className="small">
-                Gimpex commenced in 1995, and export orders followed within two years: two CTC lines for Rwenzori Commodities in Uganda (1996–97), a turnkey tea factory for Katiyo Tea Estates in Zimbabwe (1998) and two CTC lines at Ha Hoa in Vietnam (1998–99). In 1999 the company began manufacturing the SuperScan colour sorter for orthodox tea.
-              </p>
-              <p className="small" style={{ marginTop: "14px" }}>
-                Since then the order book has widened across Africa and Asia: complete CTC lines in Indonesia, China, Myanmar, Sri Lanka, Congo and Vietnam, an orthodox and green tea line for OCIR THE in Rwanda, and, in recent years, Rotorvanes, vibro fluid bed dryers and over a hundred colour sorters.
-              </p>
+              <div className="statement-meta">
+                <span>Est. 1995 · Kolkata</span>
+                <span>ISO 9001 · Govt. of India Star Export House</span>
+              </div>
+            </div>
+
+            <div className="statement-cols">
+              <div className="statement-col">
+                <h3>1995–1999 · Early Exports &amp; Manufacturing</h3>
+                <p className="small">
+                  Gimpex commenced in 1995, and export orders followed within two years: two CTC lines for Rwenzori Commodities in Uganda (1996–97), a turnkey tea factory for Katiyo Tea Estates in Zimbabwe (1998) and two CTC lines at Ha Hoa in Vietnam (1998–99). In 1999 the company began manufacturing the SuperScan colour sorter for orthodox tea.
+                </p>
+              </div>
+
+              <div className="statement-col">
+                <h3>Global Expansion · Africa &amp; Asia</h3>
+                <p className="small">
+                  Since then the order book has widened across Africa and Asia: complete CTC lines in Indonesia, China, Myanmar, Sri Lanka, Congo and Vietnam, an orthodox and green tea line for OCIR THE in Rwanda, and, in recent years, Rotorvanes, vibro fluid bed dryers and over a hundred colour sorters.
+                </p>
+              </div>
             </div>
           </div>
 
-          <div className="statbar rv in" style={{ marginTop: "clamp(36px,4vw,52px)" }}>
+          <div className="statbar rv in" style={{ marginTop: "18px" }}>
             <div>
               <b><StatCounter value={siteConfig.stats.yearsOfExperience} delay={0} /></b>
               <span>Years in business</span>
@@ -100,14 +118,12 @@ export default function AboutPage() {
             </div>
             <div className="split-fig imgbox rv in relative">
               <ImageWithFallback
-                src="/images/about/tea-plantation-sunburst-about.jpg"
-                alt="Sunburst radiating over rolling emerald green tea plantation mountain terraces"
+                src="/images/banners/gimpex-export-dispatch-bay.jpg"
+                alt="Industrial export timber shipping crates and dispatch bay prepared for global estate deliveries"
                 fill
                 unoptimized
-                style={{ transform: "scale(1.10)", transformOrigin: "center" }}
                 sizes="(max-width: 980px) 100vw, 50vw"
               />
-              <span className="cap">Illustrative image</span>
             </div>
           </div>
 

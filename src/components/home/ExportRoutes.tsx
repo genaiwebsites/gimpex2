@@ -106,7 +106,7 @@ export const ExportRoutes: React.FC = () => {
                     alignItems: "center",
                     gap: "8px",
                     fontSize: "12.5px",
-                    color: "var(--lime)",
+                    color: "var(--lime-bright)",
                     background: "rgba(var(--accent-rgb), 0.12)",
                     padding: "4px 12px",
                     borderRadius: "6px",
@@ -134,12 +134,12 @@ export const ExportRoutes: React.FC = () => {
               >
                 <defs>
                   <linearGradient id="arc-default" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stopColor="var(--lime)" stopOpacity="0.7" />
-                    <stop offset="100%" stopColor="var(--lime)" stopOpacity="0.15" />
+                    <stop offset="0%" stopColor="var(--lime-bright)" stopOpacity="0.7" />
+                    <stop offset="100%" stopColor="var(--lime-bright)" stopOpacity="0.18" />
                   </linearGradient>
                   <linearGradient id="arc-active" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stopColor="var(--lime)" stopOpacity="1" />
-                    <stop offset="100%" stopColor="var(--lime)" stopOpacity="0.9" />
+                    <stop offset="0%" stopColor="var(--lime-bright)" stopOpacity="1" />
+                    <stop offset="100%" stopColor="var(--lime-bright)" stopOpacity="0.9" />
                   </linearGradient>
                   <marker
                     id="route-dot"
@@ -149,7 +149,7 @@ export const ExportRoutes: React.FC = () => {
                     markerWidth="4"
                     markerHeight="4"
                   >
-                    <circle cx="4" cy="4" r="3" fill="var(--lime)" />
+                    <circle cx="4" cy="4" r="3" fill="var(--lime-bright)" />
                   </marker>
                   <marker
                     id="route-dot-active"
@@ -159,7 +159,7 @@ export const ExportRoutes: React.FC = () => {
                     markerWidth="6"
                     markerHeight="6"
                   >
-                    <circle cx="5" cy="5" r="4.5" fill="var(--lime)" />
+                    <circle cx="5" cy="5" r="4.5" fill="var(--lime-bright)" />
                   </marker>
                 </defs>
 
@@ -175,20 +175,20 @@ export const ExportRoutes: React.FC = () => {
 
                 {/* Kolkata HQ Hub */}
                 <g transform="translate(140, 180)">
-                  <circle cx="0" cy="0" r="22" fill="none" stroke="rgba(205,245,100,0.25)" strokeWidth="1">
+                  <circle cx="0" cy="0" r="22" fill="none" stroke="rgba(232,141,20,0.35)" strokeWidth="1">
                     <animate attributeName="r" values="8;32" dur="3s" repeatCount="indefinite" />
-                    <animate attributeName="opacity" values="0.8;0" dur="3s" repeatCount="indefinite" />
+                    <animate attributeName="opacity" values="0.85;0" dur="3s" repeatCount="indefinite" />
                   </circle>
-                  <circle cx="0" cy="0" r="9" fill="rgba(205,245,100,0.3)" />
-                  <circle cx="0" cy="0" r="5" fill="#CDF564" />
+                  <circle cx="0" cy="0" r="9" fill="rgba(232,141,20,0.28)" />
+                  <circle cx="0" cy="0" r="5" fill="#E88D14" />
                   <text
                     x="0"
                     y="24"
                     textAnchor="middle"
-                    fontFamily="var(--font-sora), sans-serif"
-                    fontSize="11"
+                    fontFamily="var(--font-jetbrains-mono), monospace"
+                    fontSize="10.5"
                     fontWeight="600"
-                    fill="#CDF564"
+                    fill="#F5B041"
                     letterSpacing="0.1em"
                   >
                     KOLKATA HQ
@@ -256,9 +256,9 @@ export const ExportRoutes: React.FC = () => {
                             cy={region.destY}
                             r={12}
                             fill="none"
-                            stroke="var(--lime)"
+                            stroke="var(--lime-bright)"
                             strokeWidth={1.5}
-                            opacity={0.6}
+                            opacity={0.65}
                           >
                             <animate attributeName="r" values="6;16" dur="1.8s" repeatCount="indefinite" />
                             <animate attributeName="opacity" values="0.8;0" dur="1.8s" repeatCount="indefinite" />
@@ -268,13 +268,13 @@ export const ExportRoutes: React.FC = () => {
                           cx={region.destX}
                           cy={region.destY}
                           r={isSelected ? 5.5 : 3.5}
-                          fill="var(--lime)"
+                          fill="var(--lime-bright)"
                         />
                         <text
                           x={region.destX + (region.destX > 300 ? 10 : 0)}
                           y={region.destX > 300 ? region.destY + 4 : region.destY + 18}
                           textAnchor={region.destX <= 300 ? "middle" : "start"}
-                          fill={isSelected ? "var(--lime)" : "rgba(255,255,255,0.85)"}
+                          fill={isSelected ? "var(--lime-bright)" : "rgba(255,255,255,0.85)"}
                           fontWeight={isSelected ? "600" : "500"}
                         >
                           {region.label}
@@ -315,7 +315,7 @@ export const ExportRoutes: React.FC = () => {
                       <span
                         className="rrow-name"
                         style={{
-                          color: isSelected ? "var(--lime)" : "#fff",
+                          color: isSelected ? "var(--lime-bright)" : "#fff",
                           transition: "color 0.2s ease",
                         }}
                       >

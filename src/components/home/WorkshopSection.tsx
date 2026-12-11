@@ -9,13 +9,12 @@ export const WorkshopSection: React.FC = () => {
         <div className="split">
           <div className="split-fig imgbox rv in relative">
             <ImageWithFallback
-              src="/images/factory/tea-machinery-commissioning.jpg"
-              alt="Tea processing machinery inspection and commissioning by expert technicians"
+              src="/images/banners/gimpex-fabrication-bay.jpg"
+              alt="Precision machined stainless-steel tea machinery drums and helical rollers in manufacturing bay"
               fill
               unoptimized
               sizes="(max-width: 980px) 100vw, 50vw"
             />
-            <span className="cap">Commissioning & Technical Inspection</span>
           </div>
 
           <div className="split-bd rv in">

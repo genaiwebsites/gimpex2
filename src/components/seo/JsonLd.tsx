@@ -33,7 +33,7 @@ export const JsonLd: React.FC = () => {
         "@type": "LocalBusiness",
         "@id": "https://gimpexoverseas.com/#localbusiness",
         "name": siteConfig.name,
-        "image": "https://gimpexoverseas.com/images/hero/tea-machinery-plant-hero.jpg",
+        "image": "https://gimpexoverseas.com/images/hero/gimpex-ctc-plant-hero.jpg",
         "address": {
           "@type": "PostalAddress",
           "streetAddress": siteConfig.address.street,

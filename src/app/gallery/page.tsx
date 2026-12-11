@@ -7,7 +7,7 @@ import { ImageWithFallback } from "@/components/ui/ImageWithFallback";
 
 export const metadata: Metadata = {
   title: "Gallery",
-  description: "Photographs of Gimpex machinery and tea-growing regions. Stock scenery is captioned as illustrative.",
+  description: "Photographs of Gimpex tea processing machinery, fabrication bays, and client estates.",
 };
 
 export default function GalleryPage() {
@@ -16,10 +16,11 @@ export default function GalleryPage() {
       <section className="pbanner">
         <div className="pbanner-card imgbox rv in relative">
           <ImageWithFallback
-            src="/images/banners/gallery-banner.jpg"
-            alt="Highland tea plantation estate with lush green rows at sunrise"
+            src="/images/banners/gimpex-fabrication-bay.jpg"
+            alt="Precision machined stainless-steel tea dryer drums and helical grooved rollers in fabrication bay"
             fill
             priority
+            unoptimized
             sizes="(max-width: 1280px) 100vw, 1280px"
           />
           <div className="pbanner-blur-layer" aria-hidden="true" />
@@ -31,10 +32,14 @@ export default function GalleryPage() {
                 <span>Gallery</span>
               </div>
               <h1>
-                The shop floor, <em>and the fields it feeds.</em>
+                The shop floor.
+                <br />
+                <em>And the tea fields it feeds.</em>
               </h1>
               <p className="lede">
-                From our Kolkata workshop to client factories across Africa and Asia: leaf, steel, and the machinery in between.
+                From our Kolkata works to client factories across Africa and Asia.{" "}
+                <br className="hero-br" />
+                Leaf, steel, and the processing machinery in between.
               </p>
             </div>
           </div>

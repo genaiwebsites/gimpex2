@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { products } from "@/data/products";
 import { ProductCategory } from "@/types";
 import { ProductCard } from "@/components/products/ProductCard";
@@ -17,8 +17,18 @@ const filterTabs: { key: ProductCategory; label: string }[] = [
   { key: "anc", label: "Ancillary" },
 ];
 
+const validStages = new Set<ProductCategory>(filterTabs.map((t) => t.key));
+
 export const ProductCatalogue: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<ProductCategory>("all");
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const stage = params.get("stage") as ProductCategory | null;
+    if (stage && validStages.has(stage)) {
+      setSelectedCategory(stage);
+    }
+  }, []);
 
   const displayedProducts = products
     .filter((p) => {

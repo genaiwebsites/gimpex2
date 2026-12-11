@@ -29,8 +29,8 @@ const tabData: Record<TabKey, TabContent> = {
     highlightStat: { number: "31", label: "Years in business" },
     ctaText: "Explore our story & credentials",
     ctaHref: "/about",
-    image: "/images/factory/tea-machinery-commissioning.jpg",
-    imageAlt: "Gimpex engineering team inspecting and commissioning industrial tea processing machinery",
+    image: "/images/gallery/gimpex-ctc-roller-line.jpg",
+    imageAlt: "Three stainless-steel Gimpex CTC tea processing machines installed in a modern factory floor",
   },
   supply: {
     eyebrow: "Comprehensive Manufacturing & Inventory",
@@ -53,7 +53,7 @@ const tabData: Record<TabKey, TabContent> = {
     highlightStat: { number: "100", label: "Colour sorters commissioned in India, 2024–26" },
     ctaText: "Get an equipment recommendation",
     ctaHref: "/contact",
-    image: "/images/factory/green-leaf-withering-line.jpg",
+    image: "/images/factory/gimpex-withering-trough-hall.jpg",
     imageAlt: "Industrial tea withering trough lines and ventilation ducting",
   },
   reach: {
@@ -65,7 +65,7 @@ const tabData: Record<TabKey, TabContent> = {
     highlightStat: { number: "66", label: "Major clients" },
     ctaText: "View our clients",
     ctaHref: "/clients",
-    image: "/images/hero/tea-machinery-plant-hero.jpg",
+    image: "/images/hero/gimpex-ctc-plant-hero.jpg",
     imageAlt: "Global tea processing machinery installation in high-capacity plant",
   },
 };
@@ -133,20 +133,20 @@ export const AboutTabs: React.FC = () => {
 
                 <Link className="btn btn-ink" href={current.ctaHref}>
                   <span>{current.ctaText}</span>
-                  <span className="circ">
-                    <svg
-                      width="14"
-                      height="14"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2.2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <path d="M5 12h13M12 5l7 7-7 7" />
-                    </svg>
-                  </span>
+                  <svg
+                    className="btn-arr"
+                    width="15"
+                    height="15"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.1"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12h13M12 5l7 7-7 7" />
+                  </svg>
                 </Link>
               </div>
             </div>
@@ -154,16 +154,14 @@ export const AboutTabs: React.FC = () => {
             {/* Right Visual Image Column */}
             <div className="about-showcase-visual">
               <ImageWithFallback
+                key={current.image}
                 src={current.image}
                 alt={current.imageAlt}
                 fill
+                unoptimized
                 sizes="(max-width: 980px) 100vw, 45vw"
                 className="about-showcase-img"
               />
-              <div className="about-visual-overlay" aria-hidden="true" />
-              <div className="about-visual-tag">
-                <span>{tabs.find((t) => t.key === activeTab)?.label}</span>
-              </div>
             </div>
           </div>
         </div>

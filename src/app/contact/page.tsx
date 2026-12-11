@@ -19,10 +19,11 @@ export default function ContactPage() {
       <section className="pbanner">
         <div className="pbanner-card imgbox rv in relative">
           <ImageWithFallback
-            src="/images/banners/contact-banner.jpg"
-            alt="Despatch warehouse and export packing"
+            src="/images/banners/gimpex-export-dispatch-bay.jpg"
+            alt="Industrial export timber shipping crates and dispatch bay with port cranes"
             fill
             priority
+            unoptimized
             sizes="(max-width: 1280px) 100vw, 1280px"
           />
           <div className="pbanner-blur-layer" aria-hidden="true" />
@@ -34,10 +35,14 @@ export default function ContactPage() {
                 <span>Contact</span>
               </div>
               <h1>
-                Talk to the <em>engineering desk.</em>
+                Talk to our team.
+                <br />
+                <em>Direct engineering &amp; export desk.</em>
               </h1>
               <p className="lede">
-                A complete new line, an upgrade, or a single spare: one enquiry reaches the person who can help.
+                A complete new line, a plant upgrade, or a single spare.{" "}
+                <br className="hero-br" />
+                One enquiry reaches the Kolkata engineering desk directly.
               </p>
             </div>
           </div>

@@ -64,6 +64,7 @@ export {
   Mail,
   Clock,
   Send,
+  Linkedin,
 
   // Quality / certification
   ClipboardCheck,

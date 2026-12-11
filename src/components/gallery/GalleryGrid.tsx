@@ -17,9 +17,9 @@ export const GalleryGrid: React.FC = () => {
               src={item.src}
               alt={item.alt}
               fill
+              unoptimized
               sizes={item.wide ? "(max-width: 900px) 100vw, 50vw" : "(max-width: 900px) 50vw, 25vw"}
             />
-            <span className="cap">{item.caption}</span>
           </figure>
         ))}
       </div>

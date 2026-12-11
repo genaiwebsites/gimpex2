@@ -1,6 +1,5 @@
 import React from "react";
 import { Hero } from "@/components/home/Hero";
-import { ClientMarquee } from "@/components/home/ClientMarquee";
 import { FeaturedMachines } from "@/components/home/FeaturedMachines";
 import { AboutTabs } from "@/components/home/AboutTabs";
 import { BentoGrid } from "@/components/home/BentoGrid";
@@ -15,10 +14,7 @@ export default function HomePage() {
       {/* 1. Hero - Who we are, primary value proposition, direct CTAs */}
       <Hero />
 
-      {/* 2. Client Marquee - Immediate authority and enterprise trust proofs */}
-      <ClientMarquee />
-
-      {/* 3. Featured Machines - Immediate catalog visibility above the fold */}
+      {/* 2. Featured Machines - Immediate catalog visibility above the fold */}
       <FeaturedMachines />
 
       {/* 4. Complete Tea Line Stages - Educates buyers on equipment per production phase */}

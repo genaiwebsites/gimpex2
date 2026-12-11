@@ -20,6 +20,7 @@ export default function ClientsPage() {
             alt="Client tea plantation estates in lush green tea growing regions"
             fill
             priority
+            unoptimized
             sizes="(max-width: 1280px) 100vw, 1280px"
           />
           <div className="pbanner-blur-layer" aria-hidden="true" />
@@ -31,10 +32,14 @@ export default function ClientsPage() {
                 <span>Clients</span>
               </div>
               <h1>
-                66 major clients. <em>Twenty countries.</em>
+                66 major clients.
+                <br />
+                <em>Twenty tea-producing countries.</em>
               </h1>
               <p className="lede">
-                From KTDA in Kenya to Tata Tea in India: the estates and factories that have chosen Gimpex machinery.
+                From KTDA in Kenya to Tata Tea in India.{" "}
+                <br className="hero-br" />
+                The estates and factories running Gimpex machinery across Africa, Asia, and Oceania.
               </p>
             </div>
           </div>

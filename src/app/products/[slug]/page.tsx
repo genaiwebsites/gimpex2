@@ -57,7 +57,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
 
   return (
     <>
-      <section className="sec" style={{ paddingTop: "104px" }}>
+      <section className="sec tight">
         <div className="container">
           <div className="pd">
             <div className="pd-fig rv in">

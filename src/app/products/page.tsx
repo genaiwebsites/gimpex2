@@ -32,10 +32,14 @@ export default function ProductsPage() {
                 <span>Products</span>
               </div>
               <h1>
-                Seventeen machines. <em>One complete line.</em>
+                Seventeen machines.
+                <br />
+                <em>One complete processing line.</em>
               </h1>
               <p className="lede">
-                Manufactured by Gimpex or supplied as sole distributor or representative, and commissioned on-site. Filter by processing stage or browse our complete inventory.
+                Manufactured by Gimpex or supplied as sole distributor or representative, with on-site commissioning.{" "}
+                <br className="hero-br" />
+                Filter by processing stage below or browse our full inventory.
               </p>
             </div>
           </div>
