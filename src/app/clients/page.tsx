@@ -16,8 +16,8 @@ export default function ClientsPage() {
       <section className="pbanner">
         <div className="pbanner-card imgbox rv in relative">
           <ImageWithFallback
-            src="/images/banners/clients-banner.jpg"
-            alt="Client tea plantation estates in lush green tea growing regions"
+            src="/images/banners/gimpex-clients-estates-hero.jpg"
+            alt="Commercial steel tea processing factory complex with loading containers surrounded by twilight highland tea estate terraces"
             fill
             priority
             unoptimized

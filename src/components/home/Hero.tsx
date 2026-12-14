@@ -69,9 +69,9 @@ export const Hero: React.FC = () => {
                   <em>Manufactured, supplied and commissioned.</em>
                 </h1>
                 <p className="hero-sub">
-                  Gimpex Overseas Pvt. Ltd. manufactures and supplies CTC, Green Tea, and Orthodox processing machinery from Kolkata.{" "}
+                  Gimpex Overseas Pvt. Ltd. manufactures and supplies tea machinery in Kolkata.{" "}
                   <br className="hero-br" />
-                  Trusted by tea estates in more than twenty countries.
+                  Complete CTC, Green Tea, and Orthodox lines trusted in over twenty countries.
                 </p>
                 <div className="hero-cta">
                   <Button variant="lime" href="/products">

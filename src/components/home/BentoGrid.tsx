@@ -32,8 +32,8 @@ export const BentoGrid: React.FC = () => {
 
         <div className="bcell photo imgbox relative">
           <ImageWithFallback
-            src="/images/factory/tea-processing-machinery.jpg"
-            alt="Tea processing machinery in operation at factory: CTC and fermenting equipment"
+            src="/images/factory/gimpex-processing-line-4k.jpg"
+            alt="Stainless-steel industrial tea processing and drying line in operation"
             fill
             unoptimized
             sizes="(max-width: 980px) 50vw, 25vw"

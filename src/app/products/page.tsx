@@ -16,8 +16,8 @@ export default function ProductsPage() {
       <section className="pbanner">
         <div className="pbanner-card imgbox rv in relative">
           <ImageWithFallback
-            src="/images/factory/tea-processing-machinery.jpg"
-            alt="Continuous industrial tea processing and drying machinery in factory"
+            src="/images/factory/gimpex-processing-line-4k.jpg"
+            alt="Stainless-steel rotary tea drying and processing line with overhead ducting and operator control console"
             fill
             priority
             unoptimized
@@ -37,7 +37,7 @@ export default function ProductsPage() {
                 <em>One complete processing line.</em>
               </h1>
               <p className="lede">
-                Manufactured by Gimpex or supplied as sole distributor or representative, with on-site commissioning.{" "}
+                Manufactured by Gimpex or supplied as sole distributor, commissioned on-site.{" "}
                 <br className="hero-br" />
                 Filter by processing stage below or browse our full inventory.
               </p>

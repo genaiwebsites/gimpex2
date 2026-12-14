@@ -39,9 +39,9 @@ export default function AboutPage() {
                 <em>Global tea machinery manufacturer &amp; exporter.</em>
               </h1>
               <p className="lede">
-                Operating from Kolkata since 1995 as an ISO 9001-certified Star Export House.{" "}
+                Operating from Kolkata since 1995 as an ISO 9001 Star Export House.{" "}
                 <br className="hero-br" />
-                Supplying CTC, Green Tea, and Orthodox machinery to producers in twenty countries.
+                Manufacturing &amp; supplying CTC, Green Tea, and Orthodox lines globally.
               </p>
             </div>
           </div>

@@ -47,8 +47,8 @@ export const galleryItems: GalleryItem[] = [
   },
   {
     id: "g8",
-    src: "/images/factory/tea-processing-machinery.jpg",
-    alt: "Continuous industrial tea processing and drying machine in operation",
+    src: "/images/factory/gimpex-processing-line-4k.jpg",
+    alt: "Stainless-steel industrial tea drying and processing line with operator console",
     caption: "Tea processing line",
   },
   {
@@ -59,9 +59,9 @@ export const galleryItems: GalleryItem[] = [
   },
   {
     id: "g10",
-    src: "/images/banners/clients-banner.jpg",
-    alt: "Tea estate workers plucking green leaf in rolling plantation",
-    caption: "Tea estate",
+    src: "/images/banners/gimpex-clients-estates-hero.jpg",
+    alt: "Commercial tea processing factory complex nestled beside twilight highland tea estate terraces",
+    caption: "Commercial tea factory & estate",
   },
   {
     id: "g11",

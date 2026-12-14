@@ -55,7 +55,6 @@ export const ProcessGrid: React.FC = () => {
         <div className="panel dark on-dark">
           <div className="sec-hd">
             <div className="rv in">
-              <span className="eyebrow">The Tea Machinery People · Tea Leaf to Tea</span>
               <h2>
                 Six stages between the field <em>and the chest.</em>
               </h2>
