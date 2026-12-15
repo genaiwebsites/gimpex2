@@ -1811,6 +1811,201 @@ a.bcell.card:hover {
   color: var(--grey);
 }
 
+/* Engineering Delivery Matrix (WorkshopSection - synthesized 21st + MagicUI + Lightswind) */
+.eng-matrix {
+  position: relative;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--r-m);
+  --mx: -999px;
+  --my: -999px;
+}
+
+.eng-glow-overlay {
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  border: 1px solid rgba(236, 168, 56, 0.72);
+  background: radial-gradient(
+    280px circle at var(--mx) var(--my),
+    rgba(236, 168, 56, 0.08),
+    transparent 74%
+  );
+  -webkit-mask: radial-gradient(240px circle at var(--mx) var(--my), #000 0%, transparent 100%);
+  mask: radial-gradient(240px circle at var(--mx) var(--my), #000 0%, transparent 100%);
+  transition: opacity 0.25s ease;
+}
+
+.eng-matrix[data-active="true"] .eng-glow-overlay {
+  opacity: 1;
+}
+
+.eng-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 820px) {
+  .eng-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.eng-cell {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(24px, 3vw, 36px);
+  border-top: 1px solid var(--line);
+  transition: background-color 0.24s ease;
+}
+
+.eng-cell:first-child {
+  border-top: 0;
+}
+
+@media (min-width: 820px) {
+  .eng-cell {
+    border-top: 0;
+  }
+
+  .eng-cell + .eng-cell {
+    border-left: 1px solid var(--line);
+  }
+}
+
+.eng-cell-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+
+.eng-num {
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--accent-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.eng-ic {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--green);
+  transition: color 0.22s ease, transform 0.25s var(--ease-out-quint);
+}
+
+.eng-cell:hover .eng-ic {
+  color: var(--accent-text);
+  transform: translateY(-2px);
+}
+
+.eng-cell h3 {
+  font-size: clamp(17.5px, 1.55vw, 20px);
+  line-height: 1.24;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  margin: 0 0 12px;
+}
+
+.eng-cell p {
+  font-size: 13.8px;
+  line-height: 1.6;
+  color: var(--grey);
+  margin: 0 0 22px;
+}
+
+.eng-cell-foot {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--grey);
+}
+
+/* Mathematical + Crosshair Intersections (21st.dev Interactive Values Grid) */
+.eng-cross {
+  position: absolute;
+  z-index: 4;
+  width: 13px;
+  height: 13px;
+  color: var(--line-hover);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+
+.eng-cross-tl {
+  top: 0;
+  left: 0;
+}
+
+.eng-cross-tr {
+  top: 0;
+  left: 100%;
+}
+
+.eng-cross-bl {
+  top: 100%;
+  left: 0;
+}
+
+.eng-cross-br {
+  top: 100%;
+  left: 100%;
+}
+
+.eng-cross-c1-t,
+.eng-cross-c1-b,
+.eng-cross-c2-t,
+.eng-cross-c2-b {
+  display: none;
+}
+
+@media (min-width: 820px) {
+  .eng-cross-c1-t,
+  .eng-cross-c1-b {
+    display: block;
+    left: 33.3333%;
+  }
+
+  .eng-cross-c2-t,
+  .eng-cross-c2-b {
+    display: block;
+    left: 66.6667%;
+  }
+
+  .eng-cross-c1-t,
+  .eng-cross-c2-t {
+    top: 0;
+  }
+
+  .eng-cross-c1-b,
+  .eng-cross-c2-b {
+    top: 100%;
+  }
+}
+
+@media (hover: none), (prefers-reduced-motion: reduce) {
+  .eng-glow-overlay {
+    display: none;
+  }
+
+  .eng-cell:hover .eng-ic {
+    transform: none;
+  }
+}
+
 /* Routes Map & Global Reach */
 .routes {
   display: grid;
@@ -3390,11 +3585,17 @@ body,
     padding-block: 12pt !important;
   }
 
+  .eng-glow-overlay {
+    display: none !important;
+  }
+
   .specs,
   .clist,
   .pcard,
   .tlc,
-  .feat li {
+  .feat li,
+  .eng-matrix,
+  .eng-cell {
     box-shadow: none !important;
     border-color: #ccc !important;
   }
@@ -3403,7 +3604,8 @@ body,
   .feat li,
   .crow,
   .tlc,
-  .pd-fig {
+  .pd-fig,
+  .eng-cell {
     break-inside: avoid;
     page-break-inside: avoid;
   }
