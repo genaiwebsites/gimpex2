@@ -88,16 +88,6 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, className }) 
         </div>
         <h3>{product.name}</h3>
         <p>{product.description}</p>
-        {product.specs && product.specs.length > 0 && (
-          <dl className="pcard-specs">
-            {product.specs.slice(0, 2).map((spec) => (
-              <div key={spec.label} className="pcard-spec-item">
-                <dt className="pcard-spec-k">{spec.label}</dt>
-                <dd className="pcard-spec-v">{spec.value}</dd>
-              </div>
-            ))}
-          </dl>
-        )}
         <div className="pcard-action">
           <span>View specification</span>
           <svg

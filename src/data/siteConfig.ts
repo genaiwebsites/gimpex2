@@ -23,7 +23,6 @@ export const siteConfig = {
     phone: "+91 9903 221 141",
     phoneRaw: "+919903221141",
     landlines: ["+91 33 2283 5429", "+91 33 2283 5430"],
-    fax: "+91 33 2280 4814",
     email: "gimpexcalcutta@gmail.com",
     hours: "Monday–Saturday, 08:00–17:30 IST",
   },

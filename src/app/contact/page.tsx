@@ -83,8 +83,6 @@ export default function ContactPage() {
                     </div>
                     <div className="vl">
                       {siteConfig.contact.landlines.join(" / ")}
-                      <br />
-                      Fax {siteConfig.contact.fax}
                     </div>
                   </div>
                 </div>

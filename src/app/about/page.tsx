@@ -2,9 +2,8 @@ import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { milestones } from "@/data/milestones";
-import { siteConfig } from "@/data/siteConfig";
-import { StatCounter } from "@/components/ui/StatCounter";
 import { CtaBanner } from "@/components/ui/CtaBanner";
+import { MilestoneTimeline } from "@/components/about/MilestoneTimeline";
 import { ImageWithFallback } from "@/components/ui/ImageWithFallback";
 
 export const metadata: Metadata = {
@@ -79,63 +78,25 @@ export default function AboutPage() {
               </div>
             </div>
           </div>
-
-          <div className="statbar rv in" style={{ marginTop: "18px" }}>
-            <div>
-              <b><StatCounter value={siteConfig.stats.yearsOfExperience} delay={0} /></b>
-              <span>Years in business</span>
-            </div>
-            <div>
-              <b><StatCounter value={siteConfig.stats.exportAwards} delay={100} /></b>
-              <span>EEPC export awards</span>
-            </div>
-            <div>
-              <b><StatCounter value={siteConfig.stats.majorClients} delay={200} /></b>
-              <span>Major clients</span>
-            </div>
-            <div>
-              <b><StatCounter value={siteConfig.stats.countriesExportedTo} delay={300} /></b>
-              <span>Countries served</span>
-            </div>
-          </div>
         </div>
       </section>
 
       <section className="sec" style={{ paddingTop: 0 }}>
         <div className="container">
-          <div className="split">
-            <div className="split-bd rv in">
+          <div className="sec-hd">
+            <div className="rv in">
               <span className="eyebrow">Milestones</span>
-              <h2 style={{ marginTop: "16px" }}>
+              <h2>
                 Three decades,{" "}
-                <em style={{ fontStyle: "normal", color: "var(--grey)" }}>
-                  in brief.
-                </em>
+                <em>in brief.</em>
               </h2>
-              <p className="lede" style={{ marginTop: "16px" }}>
-                From a Kolkata start in 1995 to machinery installed across Africa, Asia and Oceania.
-              </p>
             </div>
-            <div className="split-fig imgbox rv in relative">
-              <ImageWithFallback
-                src="/images/banners/gimpex-export-dispatch-bay.jpg"
-                alt="Industrial export timber shipping crates and dispatch bay prepared for global estate deliveries"
-                fill
-                unoptimized
-                sizes="(max-width: 980px) 100vw, 50vw"
-              />
-            </div>
+            <p className="lede rv in">
+              From a Kolkata start in 1995 to machinery installed across Africa, Asia and Oceania.
+            </p>
           </div>
 
-          <div className="tl rvg in" style={{ marginTop: "22px" }}>
-            {milestones.map((m) => (
-              <div key={m.year} className="tlc">
-                <span className="yr">{m.year}</span>
-                <h3>{m.title}</h3>
-                <p>{m.description}</p>
-              </div>
-            ))}
-          </div>
+          <MilestoneTimeline milestones={milestones} />
         </div>
       </section>
 
