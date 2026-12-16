@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ImageWithFallback } from "@/components/ui/ImageWithFallback";
 import { cn } from "@/lib/utils";
 
-type TabKey = "who" | "supply" | "how" | "reach";
+type TabKey = "who" | "supply" | "how";
 
 interface TabContent {
   eyebrow: string;
@@ -56,18 +56,6 @@ const tabData: Record<TabKey, TabContent> = {
     image: "/images/factory/gimpex-withering-trough-hall.jpg",
     imageAlt: "Industrial tea withering trough lines and ventilation ducting",
   },
-  reach: {
-    eyebrow: "International Operations",
-    badge: "20 Countries",
-    heading: "Gimpex machinery runs at 66 major clients across twenty countries.",
-    leadText:
-      "From KTDA in Kenya and Uganda Tea Corporation to Tata Tea in India, Finlay in Vietnam, and PT. Melania in Indonesia. Gimpex has supplied complete CTC lines and turnkey factories across Africa and Asia since 1996, and spares and service from its Kolkata office.",
-    highlightStat: { number: "66", label: "Major clients" },
-    ctaText: "View our clients",
-    ctaHref: "/clients",
-    image: "/images/hero/gimpex-ctc-plant-hero.jpg",
-    imageAlt: "Global tea processing machinery installation in high-capacity plant",
-  },
 };
 
 export const AboutTabs: React.FC = () => {
@@ -77,7 +65,6 @@ export const AboutTabs: React.FC = () => {
     { key: "who", label: "Who we are" },
     { key: "supply", label: "What we supply" },
     { key: "how", label: "How we work" },
-    { key: "reach", label: "Global reach" },
   ];
 
   const current = tabData[activeTab];
