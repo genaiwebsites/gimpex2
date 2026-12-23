@@ -7,7 +7,8 @@ import { ImageWithFallback } from "@/components/ui/ImageWithFallback";
 
 export const metadata: Metadata = {
   title: "Gallery",
-  description: "Photographs of Gimpex tea processing machinery, fabrication bays, and client estates.",
+  description:
+    "Explore the Gimpex Overseas Pvt. Ltd. archive of tea factory commissioning photos, EEPC export award trophies, ISO certifications, and international client appreciation letters.",
 };
 
 export default function GalleryPage() {
@@ -32,14 +33,14 @@ export default function GalleryPage() {
                 <span>Gallery</span>
               </div>
               <h1>
-                The shop floor.
+                In the field.
                 <br />
-                <em>And the tea fields it feeds.</em>
+                <em>And on the record.</em>
               </h1>
               <p className="lede">
-                From our Kolkata works to client factories across Africa and Asia.{" "}
+                Factory commissioning photographs, EEPC export award trophies, ISO{" "}
                 <br className="hero-br" />
-                Leaf, steel, and the processing machinery in between.
+                quality certifications, and client appreciation letters worldwide.
               </p>
             </div>
           </div>

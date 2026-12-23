@@ -29,7 +29,7 @@ const tabData: Record<TabKey, TabContent> = {
     highlightStat: { number: "31", label: "Years in business" },
     ctaText: "Explore our story & credentials",
     ctaHref: "/about",
-    image: "/images/gallery/gimpex-ctc-roller-line.jpg",
+    image: "/images/factory/gimpex-ctc-roller-line.jpg",
     imageAlt: "Three stainless-steel Gimpex CTC tea processing machines installed in a modern factory floor",
   },
   supply: {

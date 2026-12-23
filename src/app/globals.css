@@ -2884,71 +2884,266 @@ a.bcell.card:hover {
   }
 }
 
-/* Gallery Masonry */
-.gal {
-  display: grid;
-  gap: 14px;
-  grid-template-columns: minmax(0, 1fr);
+/* Gallery Archive Masonry & Lightbox */
+.gal-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: clamp(22px, 3vw, 32px);
 }
 
-@media (min-width: 560px) {
+.gal-toolbar .tabs {
+  margin-bottom: 0;
+}
+
+.tab-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 6px;
+  background: rgba(14, 23, 38, 0.08);
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-3);
+}
+
+.tab.on .tab-count {
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+}
+
+.gal {
+  column-count: 1;
+  column-gap: 20px;
+  line-height: 0;
+}
+
+@media (min-width: 580px) {
   .gal {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-count: 2;
   }
 }
 
-@media (min-width: 900px) {
+@media (min-width: 960px) {
   .gal {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-count: 3;
   }
 }
 
 .gitem {
-  position: relative;
-  border-radius: var(--r-l);
-  overflow: hidden;
-  background: var(--green-2);
-  aspect-ratio: 4/3;
-}
-
-.gitem img {
+  display: inline-block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform .7s var(--sp);
+  vertical-align: top;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  margin: 0 0 20px;
+  border-radius: var(--r-m);
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(14, 23, 38, 0.08), 0 0 0 1px rgba(14, 23, 38, 0.06);
+  transition: transform 0.24s var(--ease-out-quint), box-shadow 0.24s ease;
 }
 
-.gitem:hover img {
-  transform: scale(1.05);
+.gitem:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(14, 23, 38, 0.14), 0 0 0 1px rgba(14, 23, 38, 0.10);
 }
 
-.gitem.w2 {
-  aspect-ratio: 16/10;
+.gitem-btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
 }
 
-@media (min-width: 560px) {
-  .gitem {
-    aspect-ratio: 1/1;
-  }
-
-  .gitem.w2 {
-    grid-column: span 2;
-    aspect-ratio: 2.07/1;
-  }
+.gitem-btn:focus-visible {
+  outline: 2px solid var(--accent-hover);
+  outline-offset: -2px;
 }
 
-.gitem .cap {
-  position: absolute;
-  left: 14px;
-  bottom: 14px;
-  z-index: 2;
-  font-size: 11.5px;
-  font-weight: 500;
-  color: #fff;
-  background: var(--hero-note-bg);
+.gitem-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 0.45s var(--ease-out-quint);
+}
+
+.gitem:hover .gitem-img {
+  transform: scale(1.015);
+}
+
+.glbox-desc {
+  padding: 14px 20px;
+  border-top: 1px solid var(--line);
+  background: var(--white);
+}
+
+/* Gallery Lightbox */
+.glbox {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(11, 18, 30, 0.88);
   backdrop-filter: blur(8px);
-  padding: 7px 13px;
-  border-radius: var(--r-s);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(12px, 3vw, 28px);
+}
+
+.glbox-inner {
+  width: min(1060px, 100%);
+  max-height: 100%;
+  background: var(--white);
+  border-radius: var(--r-l);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.45);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.glbox-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-2);
+}
+
+.glbox-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 11.5px;
+  color: var(--ink-3);
+}
+
+.glbox-counter {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.glbox-close {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--white);
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.glbox-close:hover {
+  border-color: var(--line-hover);
+}
+
+.glbox-stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 16px;
+  background: var(--bg-2);
+}
+
+.glbox-frame {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 260px;
+  max-height: calc(100vh - 230px);
+}
+
+.glbox-img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: calc(100vh - 230px);
+  object-fit: contain;
+  border-radius: 6px;
+  box-shadow: var(--shadow-s);
+}
+
+.glbox-nav {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--white);
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.glbox-nav:hover {
+  border-color: var(--line-hover);
+  background: var(--white);
+}
+
+.glbox-caption {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.glbox-sub {
+  margin: 4px 0 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--grey);
+}
+
+@media (max-width: 580px) {
+  .glbox-stage {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: minmax(0, 1fr) auto;
+    padding: 12px;
+  }
+
+  .glbox-frame {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    max-height: calc(100vh - 260px);
+  }
+
+  .glbox-img {
+    max-height: calc(100vh - 260px);
+  }
+
+  .glbox-prev {
+    grid-column: 1;
+    grid-row: 2;
+    justify-self: start;
+  }
+
+  .glbox-next {
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: end;
+  }
 }
 
 /* Contact */
@@ -3663,7 +3858,8 @@ body,
   }
 
   .pcard:hover .pcard-img,
-  .gitem:hover img,
+  .gitem:hover,
+  .gitem:hover .gitem-img,
   .about-showcase-card:hover .about-showcase-img,
   .crow:hover .cflag,
   .crow:hover .cc {

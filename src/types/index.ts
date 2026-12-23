@@ -48,10 +48,21 @@ export interface Milestone {
   description: string;
 }
 
+export type GalleryCategory =
+  | "all"
+  | "photos"
+  | "awards"
+  | "certificates"
+  | "client-appreciation";
+
 export interface GalleryItem {
   id: string;
   src: string;
   alt: string;
   caption: string;
-  wide?: boolean;
+  category: Exclude<GalleryCategory, "all">;
+  year?: string;
+  location?: string;
+  width: number;
+  height: number;
 }
