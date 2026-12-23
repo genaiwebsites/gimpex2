@@ -21,7 +21,7 @@ export default function AboutPage() {
             alt="Misty highland tea estate slopes and deep green plantations at twilight"
             fill
             priority
-            unoptimized
+            quality={88}
             sizes="(max-width: 1280px) 100vw, 1440px"
           />
           <div className="pbanner-blur-layer" aria-hidden="true" />

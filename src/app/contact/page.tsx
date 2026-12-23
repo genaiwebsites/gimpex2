@@ -23,7 +23,7 @@ export default function ContactPage() {
             alt="Kolkata heritage engineering desk with unrolled tea factory floor-plan blueprints, vernier caliper, steaming tea cup, and louvered teak windows at dusk"
             fill
             priority
-            unoptimized
+            quality={88}
             style={{ objectPosition: "center 62%" }}
             sizes="(max-width: 1280px) 100vw, 1440px"
           />

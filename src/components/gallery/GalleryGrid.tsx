@@ -1,10 +1,11 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { galleryCategories, galleryItems } from "@/data/gallery";
 import { GalleryCategory, GalleryItem } from "@/types";
 import { ImageWithFallback } from "@/components/ui/ImageWithFallback";
+import { BackToTop } from "@/components/ui/BackToTop";
 import { cn } from "@/lib/utils";
 
 const CATEGORY_LABELS: Record<GalleryItem["category"], string> = {
@@ -24,6 +25,9 @@ const ORDER_GROUPS: GalleryItem["category"][] = [
 export const GalleryGrid: React.FC = () => {
   const [activeCategory, setActiveCategory] = useState<GalleryCategory>("all");
   const [lightboxId, setLightboxId] = useState<string | null>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeBtnRef = useRef<HTMLButtonElement>(null);
+  const triggerBtnRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -63,7 +67,6 @@ export const GalleryGrid: React.FC = () => {
     if (activeCategory !== "all") {
       return galleryItems.filter((item) => item.category === activeCategory);
     }
-    // Interleave categories evenly so multi-column masonry stays balanced across heights
     const buckets = ORDER_GROUPS.map((cat) =>
       galleryItems.filter((item) => item.category === cat)
     );
@@ -84,14 +87,26 @@ export const GalleryGrid: React.FC = () => {
 
   const activeItem = activeIndex >= 0 ? filteredItems[activeIndex] : null;
 
+  const closeLightbox = () => {
+    setLightboxId(null);
+    const trigger = triggerBtnRef.current;
+    triggerBtnRef.current = null;
+    if (trigger) {
+      window.requestAnimationFrame(() => trigger.focus());
+    }
+  };
+
   useEffect(() => {
     if (!activeItem) return;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    const raf = window.requestAnimationFrame(() => {
+      closeBtnRef.current?.focus();
+    });
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
-        setLightboxId(null);
+        closeLightbox();
       } else if (e.key === "ArrowRight") {
         setLightboxId((curr) => {
           const idx = filteredItems.findIndex((i) => i.id === curr);
@@ -104,11 +119,28 @@ export const GalleryGrid: React.FC = () => {
           if (idx < 0 || filteredItems.length === 0) return curr;
           return filteredItems[(idx - 1 + filteredItems.length) % filteredItems.length].id;
         });
+      } else if (e.key === "Tab" && dialogRef.current) {
+        const focusable = Array.from(
+          dialogRef.current.querySelectorAll<HTMLElement>(
+            'button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])'
+          )
+        );
+        if (focusable.length === 0) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
       }
     };
 
     window.addEventListener("keydown", onKeyDown);
     return () => {
+      window.cancelAnimationFrame(raf);
       document.body.style.overflow = prevOverflow;
       window.removeEventListener("keydown", onKeyDown);
     };
@@ -155,7 +187,10 @@ export const GalleryGrid: React.FC = () => {
             <button
               type="button"
               className="gitem-btn"
-              onClick={() => setLightboxId(item.id)}
+              onClick={(e) => {
+                triggerBtnRef.current = e.currentTarget;
+                setLightboxId(item.id);
+              }}
               aria-label={`Open image: ${item.caption}`}
             >
               <ImageWithFallback
@@ -163,8 +198,8 @@ export const GalleryGrid: React.FC = () => {
                 alt={item.alt}
                 width={item.width}
                 height={item.height}
-                unoptimized
-                sizes="(max-width: 600px) 100vw, (max-width: 960px) 50vw, 33vw"
+                quality={85}
+                sizes="(max-width: 579px) 100vw, (max-width: 959px) 50vw, 400px"
                 className="gitem-img !w-full !h-auto !object-contain"
               />
             </button>
@@ -172,13 +207,16 @@ export const GalleryGrid: React.FC = () => {
         ))}
       </div>
 
+      <BackToTop />
+
       {activeItem && (
         <div
+          ref={dialogRef}
           className="glbox"
           role="dialog"
           aria-modal="true"
           aria-label={activeItem.caption}
-          onClick={() => setLightboxId(null)}
+          onClick={closeLightbox}
         >
           <div className="glbox-inner" onClick={(e) => e.stopPropagation()}>
             <div className="glbox-bar">
@@ -191,9 +229,10 @@ export const GalleryGrid: React.FC = () => {
                 </span>
               </div>
               <button
+                ref={closeBtnRef}
                 type="button"
                 className="glbox-close"
-                onClick={() => setLightboxId(null)}
+                onClick={closeLightbox}
                 aria-label="Close full screen preview"
               >
                 <X size={20} strokeWidth={2} />
@@ -216,7 +255,8 @@ export const GalleryGrid: React.FC = () => {
                   alt={activeItem.alt}
                   width={activeItem.width}
                   height={activeItem.height}
-                  unoptimized
+                  quality={90}
+                  sizes="(max-width: 960px) 95vw, 1020px"
                   className="glbox-img !w-auto !h-auto !object-contain"
                 />
               </div>

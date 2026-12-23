@@ -47,7 +47,7 @@ export const Hero: React.FC = () => {
               alt="Industrial stainless-steel CTC and rotorvane tea processing machinery inside a modern manufacturing facility"
               fill
               priority
-              unoptimized
+              quality={88}
               className="hero-bg-img"
               sizes="100vw"
             />

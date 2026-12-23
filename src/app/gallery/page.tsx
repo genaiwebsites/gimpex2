@@ -21,7 +21,7 @@ export default function GalleryPage() {
             alt="Precision stainless-steel CTC roller segment, brass tea grading sieves, black CTC and Orthodox tea tasting bowls, and export trophy on dark Burma teak"
             fill
             priority
-            unoptimized
+            quality={88}
             style={{ objectPosition: "center 65%" }}
             sizes="(max-width: 1280px) 100vw, 1440px"
           />

@@ -26,7 +26,7 @@ All UI surfaces use a single **Obsidian Steel & Burnished Gold** system anchored
 | `--white` | Pure Paper | `#FFFFFF` | Primary card, specification sheet, statbar, and modal surfaces |
 | `--ink` | Obsidian Ink | `#0C121C` | Primary headings, body copy, dark accent button text (`#000000` is banned in UI) |
 | `--grey` | Slate Muted | `#4E5B6E` | Secondary body copy, eyebrows, descriptions, table labels (`6.43:1` on `--bg`, `6.90:1` on `--white`) |
-| `--muted-dark` | Cool Slate Placeholder | `#7C90A6` | Placeholders on light inputs and secondary links on `--green` dark footer (`5.47:1` on `--green`) |
+| `--muted-dark` | Cool Slate Footer Text | `#7C90A6` | Secondary links on `--green` dark footer (`5.47:1` AA on `--green`; never use on light backgrounds) |
 | `--line` | Hairline Steel | `#DCE1E8` | Structural 1px borders, table dividers, card outlines |
 | `--line-hover` | Steel Focus Border | `#BAC4D2` | Hover border emphasis on interactive cards, tabs, and inputs |
 | `--line-w` | Translucent White Hairline | `rgba(255, 255, 255, 0.14)` | Borders and dividers on dark obsidian backgrounds |

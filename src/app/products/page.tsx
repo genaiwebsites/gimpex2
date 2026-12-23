@@ -20,7 +20,7 @@ export default function ProductsPage() {
             alt="Senior Indian tea plant engineer inspecting modern brushed stainless-steel and obsidian-navy CTC multi-roller machines processing fresh green tea dhool"
             fill
             priority
-            unoptimized
+            quality={88}
             style={{ objectPosition: "center 54%" }}
             sizes="(max-width: 1280px) 100vw, 1440px"
           />

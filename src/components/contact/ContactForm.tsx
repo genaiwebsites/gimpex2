@@ -1,9 +1,10 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
+import { AlertCircle } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { CountrySelect } from "@/components/ui/CountrySelect";
-
+import { siteConfig } from "@/data/siteConfig";
 import { CheckCircle2 } from "@/components/ui/Icons";
 
 const machineryOptions = [
@@ -33,32 +34,70 @@ export const ContactForm: React.FC = () => {
 
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [countryError, setCountryError] = useState<string | null>(null);
+  const countryTriggerRef = useRef<HTMLButtonElement | null>(null);
+
+  const updateField = <K extends keyof typeof formData>(
+    key: K,
+    value: (typeof formData)[K]
+  ) => {
+    setFormData((prev) => ({ ...prev, [key]: value }));
+    if (submitted) setSubmitted(false);
+    if (errorMessage) setErrorMessage(null);
+    if (key === "country" && value) setCountryError(null);
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setLoading(true);
+    setSubmitted(false);
+    setErrorMessage(null);
 
+    if (!formData.country.trim()) {
+      setCountryError("Please select your country.");
+      countryTriggerRef.current?.focus();
+      return;
+    }
+
+    setLoading(true);
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({
+          ...formData,
+          name: formData.name.trim(),
+          email: formData.email.trim(),
+          company: formData.company.trim(),
+          phone: formData.phone.trim(),
+          message: formData.message.trim(),
+        }),
       });
 
-      if (res.ok) {
-        setSubmitted(true);
-        setFormData({
-          name: "",
-          company: "",
-          email: "",
-          phone: "",
-          country: "",
-          machinery: machineryOptions[0],
-          message: "",
-        });
+      const data = await res.json().catch(() => null);
+      if (!res.ok) {
+        setErrorMessage(
+          data?.error ||
+            `Could not submit your enquiry right now. Reach us directly at ${siteConfig.contact.email}.`
+        );
+        return;
       }
-    } catch (err) {
-      console.error(err);
+
+      setSubmitted(true);
+      setCountryError(null);
+      setFormData({
+        name: "",
+        company: "",
+        email: "",
+        phone: "",
+        country: "",
+        machinery: machineryOptions[0],
+        message: "",
+      });
+    } catch {
+      setErrorMessage(
+        `Network error sending your enquiry. Please check your connection or email ${siteConfig.contact.email}.`
+      );
     } finally {
       setLoading(false);
     }
@@ -82,7 +121,7 @@ export const ContactForm: React.FC = () => {
             placeholder="Full name"
             required
             value={formData.name}
-            onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+            onChange={(e) => updateField("name", e.target.value)}
           />
         </div>
         <div className="fld">
@@ -90,9 +129,9 @@ export const ContactForm: React.FC = () => {
           <input
             id="f2"
             type="text"
-            placeholder="Estate / factory name"
+            placeholder="Estate or factory name"
             value={formData.company}
-            onChange={(e) => setFormData({ ...formData, company: e.target.value })}
+            onChange={(e) => updateField("company", e.target.value)}
           />
         </div>
       </div>
@@ -106,7 +145,7 @@ export const ContactForm: React.FC = () => {
             placeholder="you@company.com"
             required
             value={formData.email}
-            onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+            onChange={(e) => updateField("email", e.target.value)}
           />
         </div>
         <div className="fld">
@@ -116,7 +155,7 @@ export const ContactForm: React.FC = () => {
             type="tel"
             placeholder="+00 000 000 0000"
             value={formData.phone}
-            onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+            onChange={(e) => updateField("phone", e.target.value)}
           />
         </div>
       </div>
@@ -127,16 +166,24 @@ export const ContactForm: React.FC = () => {
           <CountrySelect
             id="f5"
             value={formData.country}
-            onChange={(name) => setFormData({ ...formData, country: name })}
+            onChange={(name) => updateField("country", name)}
             required
+            invalid={Boolean(countryError)}
+            describedBy={countryError ? "f5-error" : undefined}
+            triggerRef={countryTriggerRef}
           />
+          {countryError && (
+            <p id="f5-error" className="fld-err" role="alert">
+              {countryError}
+            </p>
+          )}
         </div>
         <div className="fld">
           <label htmlFor="f6">Machinery of interest</label>
           <select
             id="f6"
             value={formData.machinery}
-            onChange={(e) => setFormData({ ...formData, machinery: e.target.value })}
+            onChange={(e) => updateField("machinery", e.target.value)}
           >
             {machineryOptions.map((opt) => (
               <option key={opt} value={opt}>
@@ -151,9 +198,9 @@ export const ContactForm: React.FC = () => {
         <label htmlFor="f7">Project brief</label>
         <textarea
           id="f7"
-          placeholder="Estate size, current setup, target throughput, timeline…"
+          placeholder="Estate size, current setup, target throughput, and timeline"
           value={formData.message}
-          onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+          onChange={(e) => updateField("message", e.target.value)}
         />
       </div>
 
@@ -163,6 +210,13 @@ export const ContactForm: React.FC = () => {
         </Button>
         <span className="small">We reply within 24 hours, Monday to Saturday.</span>
       </div>
+
+      {errorMessage && (
+        <div className="err-note" role="alert">
+          <AlertCircle size={20} strokeWidth={2} style={{ flexShrink: 0 }} />
+          <span>{errorMessage}</span>
+        </div>
+      )}
 
       {submitted && (
         <div className="ok-note show" role="status">

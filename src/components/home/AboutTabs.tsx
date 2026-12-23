@@ -145,7 +145,7 @@ export const AboutTabs: React.FC = () => {
                 src={current.image}
                 alt={current.imageAlt}
                 fill
-                unoptimized
+                quality={86}
                 sizes="(max-width: 980px) 100vw, 45vw"
                 className="about-showcase-img"
               />

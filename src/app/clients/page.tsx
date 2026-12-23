@@ -20,7 +20,7 @@ export default function ClientsPage() {
             alt="Indian tea estate slopes in morning mist with leaf pluckers carrying bamboo baskets below a heritage corrugated tea factory"
             fill
             priority
-            unoptimized
+            quality={88}
             style={{ objectPosition: "center 58%" }}
             sizes="(max-width: 1280px) 100vw, 1440px"
           />

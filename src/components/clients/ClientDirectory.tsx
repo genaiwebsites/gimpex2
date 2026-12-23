@@ -1,43 +1,37 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import { clients } from "@/data/clients";
+import { BackToTop } from "@/components/ui/BackToTop";
 import { cn } from "@/lib/utils";
 
-// Map countryCode → ISO-2 for the tab filter buttons
 const tabIso2: Record<string, string> = {
-  india:     "in",
-  kenya:     "ke",
-  rwanda:    "rw",
-  tanzania:  "tz",
-  uganda:    "ug",
-  srilanka:  "lk",
-  vietnam:   "vn",
+  india: "in",
+  kenya: "ke",
+  rwanda: "rw",
+  tanzania: "tz",
+  uganda: "ug",
+  srilanka: "lk",
+  vietnam: "vn",
   indonesia: "id",
-  china:     "cn",
+  china: "cn",
 };
 
 const clientTabs = [
-  { key: "all",       label: "All" },
-  { key: "india",     label: "India" },
-  { key: "kenya",     label: "Kenya" },
-  { key: "rwanda",    label: "Rwanda" },
-  { key: "tanzania",  label: "Tanzania" },
-  { key: "uganda",    label: "Uganda" },
-  { key: "srilanka",  label: "Sri Lanka" },
-  { key: "vietnam",   label: "Vietnam" },
+  { key: "all", label: "All" },
+  { key: "india", label: "India" },
+  { key: "kenya", label: "Kenya" },
+  { key: "rwanda", label: "Rwanda" },
+  { key: "tanzania", label: "Tanzania" },
+  { key: "uganda", label: "Uganda" },
+  { key: "srilanka", label: "Sri Lanka" },
+  { key: "vietnam", label: "Vietnam" },
   { key: "indonesia", label: "Indonesia" },
-  { key: "china",     label: "China" },
-  { key: "other",     label: "Other" },
+  { key: "china", label: "China" },
+  { key: "other", label: "Other" },
 ];
 
-/** Returns local static PNG URL for the given ISO 3166-1 alpha-2 code */
-function flagUrl(iso2: string) {
-  return `/images/flags/${iso2.toLowerCase()}.png`;
-}
-
-/* Plain <img> flag - avoids next/image wrapper div that breaks tiny layouts */
-// eslint-disable-next-line @next/next/no-img-element
 const Flag = ({
   iso2,
   label,
@@ -53,16 +47,13 @@ const Flag = ({
   className?: string;
   style?: React.CSSProperties;
 }) => (
-  // eslint-disable-next-line @next/next/no-img-element
-  <img
-    src={flagUrl(iso2)}
+  <Image
+    src={`/images/flags/${iso2.toLowerCase()}.png`}
     alt={label ? `${label} flag` : ""}
     aria-hidden={!label}
     className={className}
     width={w}
     height={h}
-    loading="lazy"
-    decoding="async"
     style={style}
   />
 );
@@ -76,13 +67,15 @@ export const ClientDirectory: React.FC = () => {
 
   return (
     <div className="container">
-      {/* Filter tabs with flag icons */}
-      <div className="tabs rv in">
+      <div className="tabs rv in" role="tablist" aria-label="Filter clients by country">
         {clientTabs.map((tab) => {
           const iso = tabIso2[tab.key];
           return (
             <button
               key={tab.key}
+              type="button"
+              role="tab"
+              aria-selected={selectedCountry === tab.key}
               className={cn("tab", selectedCountry === tab.key && "on")}
               onClick={() => setSelectedCountry(tab.key)}
             >
@@ -93,13 +86,10 @@ export const ClientDirectory: React.FC = () => {
         })}
       </div>
 
-      {/* Client rows - flag · company name · country badge */}
       <div className="clist rv in">
         {filteredClients.map((client) => (
           <div key={client.id} className="crow" data-cats={client.countryCode}>
-            {/* Company name */}
             <span className="cn">{client.name}</span>
-            {/* Right: mini flag + country name badge */}
             <span className="cc">
               <Flag
                 iso2={client.iso2}
@@ -113,6 +103,8 @@ export const ClientDirectory: React.FC = () => {
           </div>
         ))}
       </div>
+
+      <BackToTop />
     </div>
   );
 };

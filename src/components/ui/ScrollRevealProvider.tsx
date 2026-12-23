@@ -1,12 +1,14 @@
 "use client";
 
 import React, { useEffect } from "react";
+import { usePathname } from "next/navigation";
 
 export const ScrollRevealProvider: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {
+  const pathname = usePathname();
+
   useEffect(() => {
-    // Check if user prefers reduced motion
     const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
@@ -34,12 +36,16 @@ export const ScrollRevealProvider: React.FC<{ children: React.ReactNode }> = ({
     );
 
     const elements = document.querySelectorAll(".rv:not(.in), .rvg:not(.in) > *");
-    elements.forEach((el, index) => {
-      // Apply subtle stagger if element doesn't have custom delay
+    elements.forEach((el) => {
       const htmlEl = el as HTMLElement;
       if (!htmlEl.style.getPropertyValue("--delay")) {
         const parent = el.parentElement;
-        if (parent && (parent.classList.contains("rvg") || parent.classList.contains("statbar") || parent.classList.contains("pgrid"))) {
+        if (
+          parent &&
+          (parent.classList.contains("rvg") ||
+            parent.classList.contains("statbar") ||
+            parent.classList.contains("pgrid"))
+        ) {
           const siblingIndex = Array.from(parent.children).indexOf(el);
           htmlEl.style.setProperty("--delay", `${siblingIndex * 60}ms`);
         }
@@ -50,7 +56,7 @@ export const ScrollRevealProvider: React.FC<{ children: React.ReactNode }> = ({
     return () => {
       observer.disconnect();
     };
-  }, []);
+  }, [pathname]);
 
   return <>{children}</>;
 };

@@ -8,12 +8,16 @@ import React, {
   useId,
 } from "react";
 import { countries, Country } from "@/data/countries";
+import { cn } from "@/lib/utils";
 
 interface CountrySelectProps {
   id?: string;
-  value: string;          // country name string stored in form state
+  value: string;
   onChange: (name: string) => void;
   required?: boolean;
+  invalid?: boolean;
+  describedBy?: string;
+  triggerRef?: React.RefObject<HTMLButtonElement | null>;
 }
 
 function flagSrc(iso2: string) {
@@ -25,31 +29,33 @@ export const CountrySelect: React.FC<CountrySelectProps> = ({
   value,
   onChange,
   required,
+  invalid,
+  describedBy,
+  triggerRef: externalTriggerRef,
 }) => {
   const uid = useId();
   const inputId = id ?? uid;
 
   const [open, setOpen] = useState(false);
+  const [openUp, setOpenUp] = useState(false);
   const [query, setQuery] = useState("");
   const [highlighted, setHighlighted] = useState(0);
 
   const containerRef = useRef<HTMLDivElement>(null);
+  const internalTriggerRef = useRef<HTMLButtonElement>(null);
+  const triggerRef = externalTriggerRef ?? internalTriggerRef;
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
 
-  // The currently selected country object
-  const selected = countries.find(
-    (c) => c.name.toLowerCase() === value.toLowerCase()
-  ) ?? null;
+  const selected =
+    countries.find((c) => c.name.toLowerCase() === value.toLowerCase()) ?? null;
 
-  // Filtered list based on search query
   const filtered = query.trim()
     ? countries.filter((c) =>
         c.name.toLowerCase().includes(query.trim().toLowerCase())
       )
     : countries;
 
-  // Close on outside click
   useEffect(() => {
     const handler = (e: MouseEvent) => {
       if (!containerRef.current?.contains(e.target as Node)) {
@@ -61,24 +67,36 @@ export const CountrySelect: React.FC<CountrySelectProps> = ({
     return () => document.removeEventListener("mousedown", handler);
   }, []);
 
-  // Scroll highlighted item into view
   useEffect(() => {
     if (!open || !listRef.current) return;
     const item = listRef.current.children[highlighted] as HTMLElement | undefined;
     item?.scrollIntoView({ block: "nearest" });
   }, [highlighted, open]);
 
+  const closeAndFocusTrigger = useCallback(() => {
+    setOpen(false);
+    setQuery("");
+    window.requestAnimationFrame(() => {
+      triggerRef.current?.focus();
+    });
+  }, [triggerRef]);
+
   const select = useCallback(
     (country: Country) => {
       onChange(country.name);
-      setOpen(false);
-      setQuery("");
+      closeAndFocusTrigger();
       setHighlighted(0);
     },
-    [onChange]
+    [onChange, closeAndFocusTrigger]
   );
 
   const openDropdown = () => {
+    if (containerRef.current) {
+      const rect = containerRef.current.getBoundingClientRect();
+      const spaceBelow = window.innerHeight - rect.bottom;
+      const spaceAbove = rect.top;
+      setOpenUp(spaceBelow < 270 && spaceAbove > spaceBelow);
+    }
     setOpen(true);
     setHighlighted(0);
     setTimeout(() => inputRef.current?.focus(), 0);
@@ -106,27 +124,25 @@ export const CountrySelect: React.FC<CountrySelectProps> = ({
         if (filtered[highlighted]) select(filtered[highlighted]);
         break;
       case "Escape":
-        setOpen(false);
-        setQuery("");
+        e.preventDefault();
+        closeAndFocusTrigger();
         break;
     }
   };
 
   return (
-    <div
-      ref={containerRef}
-      className="cs-wrap"
-      onKeyDown={handleKeyDown}
-    >
-      {/* Trigger - looks like the other form inputs */}
+    <div ref={containerRef} className="cs-wrap" onKeyDown={handleKeyDown}>
       <button
+        ref={triggerRef}
         type="button"
         id={inputId}
         className="cs-trigger"
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-required={required}
-        onClick={() => (open ? setOpen(false) : openDropdown())}
+        aria-invalid={invalid || undefined}
+        aria-describedby={describedBy}
+        onClick={() => (open ? closeAndFocusTrigger() : openDropdown())}
       >
         {selected ? (
           <>
@@ -142,33 +158,40 @@ export const CountrySelect: React.FC<CountrySelectProps> = ({
             <span className="cs-label">{selected.name}</span>
           </>
         ) : (
-          <span className="cs-placeholder">Select country…</span>
+          <span className="cs-placeholder">Select country</span>
         )}
-        {/* Chevron */}
-        <svg
-          className="cs-chevron"
-          viewBox="0 0 10 6"
-          fill="none"
-          aria-hidden
-        >
-          <path d="M1 1l4 4 4-4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+        <svg className="cs-chevron" viewBox="0 0 10 6" fill="none" aria-hidden="true">
+          <path
+            d="M1 1l4 4 4-4"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+          />
         </svg>
       </button>
 
-      {/* Dropdown panel */}
       {open && (
-        <div className="cs-panel" role="dialog" aria-label="Select country">
-          {/* Search */}
+        <div
+          className={cn("cs-panel", openUp && "open-up")}
+          role="dialog"
+          aria-label="Select country"
+        >
           <div className="cs-search">
-            <svg viewBox="0 0 18 18" fill="none" aria-hidden>
+            <svg viewBox="0 0 18 18" fill="none" aria-hidden="true">
               <circle cx="7.5" cy="7.5" r="5.5" stroke="currentColor" strokeWidth="1.5" />
-              <path d="M12.5 12.5l3.5 3.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+              <path
+                d="M12.5 12.5l3.5 3.5"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+              />
             </svg>
             <input
               ref={inputRef}
               type="text"
               className="cs-input"
-              placeholder="Search countries…"
+              placeholder="Search countries"
+              aria-label="Filter countries by name"
               value={query}
               onChange={(e) => {
                 setQuery(e.target.value);
@@ -179,13 +202,7 @@ export const CountrySelect: React.FC<CountrySelectProps> = ({
             />
           </div>
 
-          {/* List */}
-          <ul
-            ref={listRef}
-            className="cs-list"
-            role="listbox"
-            aria-label="Countries"
-          >
+          <ul ref={listRef} className="cs-list" role="listbox" aria-label="Countries">
             {filtered.length === 0 ? (
               <li className="cs-empty">No countries found</li>
             ) : (
@@ -203,7 +220,7 @@ export const CountrySelect: React.FC<CountrySelectProps> = ({
                     .join(" ")}
                   onMouseEnter={() => setHighlighted(i)}
                   onMouseDown={(e) => {
-                    e.preventDefault(); // prevent blur before click registers
+                    e.preventDefault();
                     select(country);
                   }}
                 >
@@ -211,7 +228,7 @@ export const CountrySelect: React.FC<CountrySelectProps> = ({
                   <img
                     src={flagSrc(country.iso2)}
                     alt=""
-                    aria-hidden
+                    aria-hidden="true"
                     className="cs-flag"
                     width={20}
                     height={15}

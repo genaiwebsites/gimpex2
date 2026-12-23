@@ -12,7 +12,7 @@ export const BentoGrid: React.FC = () => {
             src="/images/factory/gimpex-withering-trough-hall.jpg"
             alt="Commercial tea leaf withering trough lines and ventilation ducting"
             fill
-            unoptimized
+            quality={85}
             sizes="(max-width: 980px) 50vw, 25vw"
           />
         </div>
@@ -35,7 +35,7 @@ export const BentoGrid: React.FC = () => {
             src="/images/factory/gimpex-processing-line-4k.jpg"
             alt="Stainless-steel industrial tea processing and drying line in operation"
             fill
-            unoptimized
+            quality={85}
             sizes="(max-width: 980px) 50vw, 25vw"
           />
         </div>

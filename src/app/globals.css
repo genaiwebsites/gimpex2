@@ -70,7 +70,7 @@
   --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
   --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-spring: cubic-bezier(0.34, 1.25, 0.64, 1);
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
   --sh: 0 1px 2px rgba(14, 23, 38, 0.04), 0 12px 32px rgba(14, 23, 38, 0.06);
   --sh-h: 0 2px 4px rgba(14, 23, 38, 0.05), 0 22px 48px rgba(14, 23, 38, 0.11);
 }
@@ -2026,7 +2026,7 @@ a.bcell.card:hover {
   gap: 16px;
   padding: 16px 4px;
   border-bottom: 1px solid var(--line-w);
-  transition: padding-left 0.22s var(--ease-out-quint), border-color 0.22s ease, background-color 0.22s ease;
+  transition: border-color 0.22s ease, background-color 0.22s ease;
 }
 
 .rrow:first-child {
@@ -2034,7 +2034,6 @@ a.bcell.card:hover {
 }
 
 .rrow:hover {
-  padding-left: 8px;
   border-bottom-color: rgba(244, 186, 84, 0.38);
 }
 
@@ -2043,6 +2042,11 @@ a.bcell.card:hover {
   align-items: center;
   gap: 10px;
   min-width: 130px;
+  transition: transform 0.22s var(--ease-out-quint);
+}
+
+.rrow:hover .rn {
+  transform: translateX(4px);
 }
 
 .rrow-pin {
@@ -2510,7 +2514,7 @@ a.bcell.card:hover {
   gap: 12px 16px;
   align-items: center;
   padding: 14px clamp(18px, 2.4vw, 28px);
-  transition: background-color 0.22s var(--ease-out-quint), padding-left 0.22s var(--ease-out-quint);
+  transition: background-color 0.22s var(--ease-out-quint);
 }
 
 .crow+.crow {
@@ -2519,24 +2523,6 @@ a.bcell.card:hover {
 
 .crow:hover {
   background: var(--bg);
-  padding-left: clamp(22px, 2.8vw, 34px);
-}
-
-/* Country flag icon in client row */
-.cflag {
-  width: 24px;
-  height: 18px;
-  border-radius: 3px;
-  object-fit: cover;
-  display: block;
-  flex-shrink: 0;
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08);
-  transition: transform 0.22s var(--ease-spring), box-shadow 0.22s ease;
-}
-
-.crow:hover .cflag {
-  transform: scale(1.12);
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.14), 0 2px 8px rgba(0, 0, 0, 0.10);
 }
 
 .crow .cn {
@@ -2544,7 +2530,11 @@ a.bcell.card:hover {
   font-weight: 500;
   font-size: clamp(14.5px, 1.4vw, 17px);
   letter-spacing: -0.028em;
-  transition: color 0.2s ease;
+  transition: color 0.2s ease, transform 0.22s var(--ease-out-quint);
+}
+
+.crow:hover .cn {
+  transform: translateX(4px);
 }
 
 .crow:hover .cn {
@@ -3206,7 +3196,8 @@ a.bcell.card:hover {
 
 .fld input::placeholder,
 .fld textarea::placeholder {
-  color: var(--muted-dark);
+  color: var(--grey);
+  opacity: 0.88;
 }
 
 .fld select {
@@ -3282,7 +3273,7 @@ a.bcell.card:hover {
 }
 
 .cbox.green .iline .lb {
-  color: rgba(255, 255, 255, 0.55);
+  color: rgba(255, 255, 255, 0.72);
 }
 
 .iline .vl {
@@ -3315,6 +3306,49 @@ a.bcell.card:hover {
 
 .ok-note.show {
   display: flex;
+}
+
+.err-note {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #FEF2F2;
+  color: #991B1B;
+  border: 1px solid #FECACA;
+  border-radius: var(--r-s);
+  padding: 14px 18px;
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+.fld-err {
+  margin: 4px 0 0;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #991B1B;
+}
+
+.back-top-btn {
+  position: fixed;
+  right: max(18px, env(safe-area-inset-right));
+  bottom: max(22px, env(safe-area-inset-bottom));
+  z-index: 120;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--r-m);
+  background: var(--green);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: var(--sh-h);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s var(--ease-out-quint), background-color 0.2s ease;
+}
+
+.back-top-btn:hover {
+  transform: translateY(-2px);
+  background: var(--green-2);
 }
 
 .mapcard {
@@ -3536,8 +3570,13 @@ a.bcell.card:hover {
   background: var(--white);
 }
 
+.cs-trigger[aria-invalid="true"] {
+  border-color: #991B1B;
+}
+
 .cs-placeholder {
-  color: var(--muted-dark);
+  color: var(--grey);
+  opacity: 0.88;
   flex: 1;
 }
 
@@ -3582,6 +3621,11 @@ a.bcell.card:hover {
   animation: cs-drop .18s var(--ease-out-quint);
 }
 
+.cs-panel.open-up {
+  top: auto;
+  bottom: calc(100% + 6px);
+}
+
 @keyframes cs-drop {
   from {
     opacity: 0;
@@ -3621,7 +3665,8 @@ a.bcell.card:hover {
 }
 
 .cs-input::placeholder {
-  color: var(--muted-dark);
+  color: var(--grey);
+  opacity: 0.88;
 }
 
 /* Scrollable list */
@@ -3776,8 +3821,27 @@ body,
   .about-tab-pill,
   .burger,
   .mmenu .x,
-  .ft-soc a {
+  .ft-soc a,
+  .cs-trigger,
+  .cs-option,
+  .glbox-close,
+  .glbox-nav,
+  .back-top-btn,
+  .crumb a,
+  .cta-direct a {
     min-height: 44px;
+  }
+
+  .ft ul li a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .crumb a,
+  .cta-direct a {
+    display: inline-flex;
+    align-items: center;
   }
 
   .burger,
@@ -3802,12 +3866,9 @@ body,
     transform: none;
   }
 
-  .crow:hover {
-    padding-left: clamp(18px, 2.4vw, 28px);
-  }
-
-  .rrow:hover {
-    padding-left: 4px;
+  .crow:hover .cn,
+  .rrow:hover .rn {
+    transform: none;
   }
 
   .pcard:hover .pcard-img,
