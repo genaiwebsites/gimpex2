@@ -6,7 +6,7 @@
 
 ## 1. Visual Theme & Atmosphere
 
-- **Editorial Industrial Mood:** Confident, engineering-led Indian manufacturing aesthetic — like an industrial annual monograph combined with technical specification sheets. Clean, light studio catalogue surfaces anchored by deep obsidian steel headers, footers, and hero panels, punctuated by warm burnished gold accents.
+- **Editorial Industrial Mood:** Confident, engineering-led Indian manufacturing aesthetic: an industrial annual monograph combined with technical specification sheets. Crisp blueprint-chalk studio surfaces anchored by deep Logo Cobalt headers, footers, and hero panels, with Royal Cobalt accents on light cards and satin champagne gold highlights on dark surfaces and CTAs.
 - **Density, Variance & Motion Calibration:**
   - **Density (5 / 10 — Balanced Engineering Catalogue):** Generous whitespace (`clamp(48px, 6vw, 80px)` section pacing), structured tables/grids, unobstructed product & archive photography.
   - **Variance (6 / 10 — Structured Asymmetry):** Left-anchored editorial hero typography with open visual subjects on the right; split-grid technical specs; multi-column borderless gallery masonry.
@@ -20,14 +20,15 @@ The design system encodes **three documented brand palettes** rooted in Gimpex's
 
 **Current Production Theme (`indigo` — Locked Default, Theme Switcher Disabled):**
 
-### Palette 1 (`indigo` — Active Default): Logo Cobalt & Precision Copper
-- **Origin & Rationale:** Sampled directly from the cobalt-indigo gear icon in `gimpex-overseas-logo-dark.png`, paired with machined copper tones evoking precision bearing fittings and hot rotary drying metal.
+### Palette 1 (`indigo` — Active Default): Logo Cobalt & Satin Gold
+- **Origin & Rationale:** Sampled directly from the royal cobalt gear icon in `gimpex-overseas-logo-dark.png`. Royal Cobalt (`#29339B`) unifies all light-surface highlights (emphasized headings, product card stage labels, timeline spine/nodes, schematic callouts, and focus accents) with deep midnight cobalt dark sections (`#151B4C`), while Satin Gold (`#EBB042` / `#F7CB68`) punctuates primary CTAs, hero emphasis, and footer icons.
 - **Core Tokens:**
-  - Studio Surface `--bg`: `#F5F7FB` (Blueprint Chalk) | `--bg-2`: `#EAEFF7` | `--white`: `#FFFFFF`
-  - Text Ink `--ink`: `#0E122B` (`17.17:1` on `--bg`) | `--grey`: `#485170` (`7.29:1` on `--bg`)
-  - Dark Frame `--green`: `#151942` (Deep Logo Cobalt) | `--green-2`: `#212763` | `--muted-dark`: `#8B95B8` (`5.67:1` on `--green`)
-  - Accent Copper `--lime`: `#EE8838` (`7.2:1` with `--ink` CTA) | Hero Display `--lime-bright`: `#FFA559` (`8.63:1` on `--green`) | Light Ochre-Copper `--accent-text`: `#9A3C07` (`6.48:1` on `--bg`)
-  - Borders `--line`: `#DAE0EC` | `--line-hover`: `#B4BED6`
+  - Studio Surface `--bg`: `#F6F8FC` (Blueprint Chalk) | `--bg-2`: `#ECEFF8` | `--white`: `#FFFFFF`
+  - Text Ink `--ink`: `#0E1330` (`17.11:1` on `--bg`) | `--grey`: `#495375` (`7.11:1` on `--bg`)
+  - Royal Cobalt Accent `--accent-text`: `#29339B` (`9.68:1` on `--bg`, `10.29:1` on `--white` AAA)
+  - Dark Cobalt Frame `--green`: `#151B4C` | `--green-2`: `#222B78` | `--muted-dark`: `#8D97BA` (`5.62:1` on `--green`)
+  - Interactive Highlight `--lime`: `#EBB042` (`9.37:1` with `--ink` CTA) | Dark Surface Highlight `--lime-bright`: `#F7CB68` (`10.59:1` on `--green`)
+  - Borders `--line`: `#D9E0EE` | `--line-hover`: `#B0BAD6`
 
 ### Palette 2 (`blue` — Alternate): Obsidian Steel & Burnished Gold
 - **Origin & Rationale:** Classic industrial steel-navy machinery aesthetic paired with Star Export House gold awards.
@@ -37,33 +38,34 @@ The design system encodes **three documented brand palettes** rooted in Gimpex's
 - **Origin & Rationale:** Derived from the dark botanical pine lettering of the Gimpex wordmark and Assam estate tea shoots paired with heritage brass.
 - **Core Tokens:** `--bg: #F4F7F5`, `--bg-2: #E7EEEC`, `--ink: #0B1B15`, `--green: #0F261D`, `--green-2: #193B2E`, `--lime: #E6AE3C`, `--lime-bright: #F4C964`, `--accent-text: #7A5205`, `--grey: #465952`, `--muted-dark: #859E94`, `--line: #D6E1DD`.
 
-### Surface & Ink Tokens (`:root` / `[data-theme="blue"]`)
+### Surface & Ink Tokens (`:root` / `[data-theme="indigo"]` Retained Default)
 | Token | Visual Name | Hex / Value | Functional Role |
 | :--- | :--- | :--- | :--- |
-| `--bg` | Studio Chalk | `#F6F7F8` | Primary page canvas background |
-| `--bg-2` | Cool Quarry | `#ECEFF3` | Secondary section wash, recessed card frames, placeholder plates |
+| `--bg` | Blueprint Chalk | `#F6F8FC` | Primary page canvas background |
+| `--bg-2` | Cool Cobalt Slate | `#ECEFF8` | Secondary section wash, recessed card frames, placeholder plates |
 | `--white` | Pure Paper | `#FFFFFF` | Primary card, specification sheet, statbar, and modal surfaces |
-| `--ink` | Obsidian Ink | `#0C121C` | Primary headings, body copy, dark accent button text (`#000000` is banned in UI) |
-| `--grey` | Slate Muted | `#4E5B6E` | Secondary body copy, eyebrows, descriptions, table labels (`6.43:1` on `--bg`, `6.90:1` on `--white`) |
-| `--muted-dark` | Cool Slate Footer Text | `#7C90A6` | Secondary links on `--green` dark footer (`5.47:1` AA on `--green`; never use on light backgrounds) |
-| `--line` | Hairline Steel | `#DCE1E8` | Structural 1px borders, table dividers, card outlines |
-| `--line-hover` | Steel Focus Border | `#BAC4D2` | Hover border emphasis on interactive cards, tabs, and inputs |
-| `--line-w` | Translucent White Hairline | `rgba(255, 255, 255, 0.14)` | Borders and dividers on dark obsidian backgrounds |
+| `--ink` | Deep Cobalt Ink | `#0E1330` | Primary headings, body copy, dark accent button text (`#000000` is banned in UI; `17.11:1` on `--bg`) |
+| `--grey` | Cobalt Slate Muted | `#495375` | Secondary body copy, descriptions, table labels, input placeholders (`7.11:1` AA/AAA on `--bg`) |
+| `--muted-dark` | Cool Cobalt Footer Text | `#8D97BA` | Muted secondary copy strictly on `--green` dark surfaces (`5.62:1` AA on `--green`; never use on light inputs) |
+| `--line` | Hairline Slate | `#D9E0EE` | Structural 1px borders, table dividers, card outlines |
+| `--line-hover` | Cobalt Border Focus | `#B0BAD6` | Hover border emphasis on interactive cards, tabs, and inputs |
+| `--line-w` | Translucent White Hairline | `rgba(255, 255, 255, 0.15)` | Borders and dividers on dark cobalt backgrounds |
 
-### Brand Dark Surfaces & Accent Tokens
+### Brand Dark Surfaces, Accents & Optical Overlays (`[data-theme="indigo"]`)
 | Token | Visual Name | Hex / Value | Functional Role |
 | :--- | :--- | :--- | :--- |
-| `--green` | Deep Obsidian Steel | `#0E1726` | Dark structural blocks, active tabs, footer container, hero fallback ground |
-| `--green-2` | Brushed Steel Navy | `#17243A` | Secondary dark surface hover (`btn-ink:hover`), elevated dark panels |
-| `--lime` | Burnished Gold | `#ECA838` | Primary action buttons (`btn-lime`), selection highlight, active node accent (`9.14:1` contrast with `--ink`) |
-| `--lime-bright` | Luminous Gold | `#F4BA54` | Emphasized `<em>` display words on dark heroes (`10.26:1` on `--green`) |
-| `--accent-text` | Deep Ochre | `#925607` | Small uppercase gold labels/markers on light surfaces (`>= 5.3:1` WCAG AA across `--white`, `--bg`, and `--bg-2`) |
-| `--hero-overlay-*` | Directional Obsidian Scrim | `rgba(9, 15, 26, 0.84–0.96)` | Multi-layer top & left scrims preserving white hero text contrast while exposing right-side photography |
+| `--green` | Deep Logo Cobalt | `#151B4C` | Dark structural blocks, active tabs, footer container, hero fallback ground |
+| `--green-2` | Midnight Royal Cobalt | `#222B78` | Secondary dark surface hover (`btn-ink:hover`), elevated dark panels |
+| `--accent-text` | Royal Gear Cobalt | `#29339B` | Light-surface section `em` emphasis, `.eyebrow` kickers, stage labels, milestone spine/nodes, schematic callouts (`9.68:1` on `--bg`, `10.29:1` on `--white` AAA) |
+| `--lime` | Satin Champagne Gold | `#EBB042` | Primary action buttons (`btn-lime`), selection highlight, route hub nodes (`9.37:1` contrast with `--ink`) |
+| `--lime-bright` | Luminous Satin Gold | `#F7CB68` | Emphasized `<em>` words on dark heroes, footer column headings & icons, highlighted Bento metrics (`10.59:1` on `--green`) |
+| `--cobalt-rgb` / `--dark-rgb` / `--ink-rgb` / `--accent-rgb` | Dynamic Channel Tokens | `41,51,155` / `14,18,52` / `21,27,76` / `235,176,66` | Feeds feathered radial spotlights, shadows, `.hd` top veil, lightbox backdrop, and SVG glows uniformly |
+| `--hero-overlay-*` / `--pbanner-grad-*` | Feathered Cobalt Vignette | Multi-stop `rgba(12–21, ... 0.04–0.80)` | Gradual full-frame 5-stop scrim with `blur(7px)` mask dissolving smoothly to `86–88%` without sharp bands |
 
 ### Banned Color Patterns
 - **No AI Neon Purple/Cyan Gradients:** No luminous purple (`#8B5CF6`) or electric neon shadows/glows.
-- **No Pure Black (`#000000`):** Always use Obsidian Ink (`#0C121C`) or Deep Obsidian (`#0E1726`).
-- **No Multi-Accent Drift:** Legacy forest-green tones (`#0E211A`, `#10281E`, `rgba(12, 31, 22, ...)`) and random warm oranges outside the gold/amber scale must not be introduced.
+- **No Pure Black (`#000000`):** Always use Deep Cobalt Ink (`#0E1330`) or Deep Logo Cobalt (`#151B4C`).
+- **No Rust-Brown or Legacy Forest Drift on Light Cards:** Never place low-contrast brownish amber (`#9A3C07`) or legacy forest green (`#0E211A`, `rgba(12, 31, 22, ...)`) on `#FFFFFF` / `#F6F8FC` surfaces. Use Royal Cobalt (`#29339B`).
 
 ---
 
@@ -88,11 +90,13 @@ Loaded via `next/font/google` in [src/app/layout.tsx](file:///c:/Projects/Gimpex
    - Wrapping: `text-wrap: pretty;`.
 3. **Technical Labels & Telemetry — `JetBrains Mono` (`--font-jetbrains-mono`)**
    - Weights: `400`, `500` (`600` in counters/years where weight supports legibility).
-   - Used strictly for `.eyebrow` (`11px`, `letter-spacing: 0.14em`, uppercase), `.crumb` breadcrumbs, timeline years (with `font-variant-numeric: tabular-nums`), counters, and machine specification codes.
+   - Used strictly for `.eyebrow` (`11px`, `letter-spacing: 0.14em`, uppercase), footer column titles, inner product-detail `.crumb` navigation, timeline years (with `font-variant-numeric: tabular-nums`), counters, and machine specification codes.
 4. **Banned Typography:**
    - **Never use `Inter`, `Roboto`, or generic system fonts as display faces.**
    - **Never use generic serif fonts** (`Georgia`, `Times New Roman`, `Garamond`).
-   - **Never use gradient clipping (`background-clip: text`) on headlines.** Emphasized hero words use `<em style="font-style: normal">` colored in `--lime-bright` (`#F4BA54`).
+   - **Never use gradient clipping (`background-clip: text`) on headlines.** All display headings enforce a binary **Light vs Dark Surface Pairing Rule**:
+     - **Light surfaces (`#F6F8FC` / `#FFFFFF`):** `.eyebrow` kickers and non-italic `<em>` words use `--accent-text` (`#29339B` Royal Gear Cobalt); primary `h2`/`h3`/`h4` copy uses `--ink` (`#0E1330`). Never style `<em>` with muted grey (`--grey`).
+     - **Dark surfaces (`.hero`, `.pbanner`, `.panel.dark`, `.bcell.card.lime`, footer):** `.eyebrow` kickers use translucent white (`rgba(255, 255, 255, 0.78)`); primary `h1`/`h2`/`h3` copy uses `#FFFFFF`; non-italic `<em>` words use `--lime-bright` (`#F7CB68` Satin Gold). Never mute dark-surface `<em>` to faded white.
 
 ---
 
@@ -108,7 +112,7 @@ Loaded via `next/font/google` in [src/app/layout.tsx](file:///c:/Projects/Gimpex
   - **Pill shapes (`border-radius: 999px` / `rounded-full`) on buttons, tabs, or tags are BANNED.**
 - **Integrated Hero Architecture (Home & Interior Pages):**
   - Every top-level hero (`.hero-card` on `/` and `.pbanner-card` on `/about`, `/products`, `/clients`, `/gallery`, `/contact`) must share **matched vertical sizing**: `min-height: clamp(480px, 56vh, 540px)` on desktop (`>= 640px`) and `clamp(410px, 52vh, 500px)` on mobile (`< 640px`), with `padding-top: 68px` (plus safe-area inset on mobile) so text never collides with the fixed transparent navbar.
-  - **Text Alignment:** Left-aligned narrative block (crisp breadcrumb/eyebrow, 2-line display `h1` with gold emphasis on line 2, 2-line lede copy) leaving the right ~45–55% open for photography. Centered hero blocks are banned.
+  - **Text Alignment:** Left-aligned narrative block (2-line display `h1` with `--lime-bright` emphasis on line 2, 2-line lede copy) leaving the right ~45–55% open for photography. Centered hero blocks and `HOME / PAGE` breadcrumbs on top-level heroes are banned.
 - **Header & Navigation:**
   - Fixed transparent top bar over hero pages transitioning seamlessly into crisp white solid surface (`scrolled` / `solid` routes) with dark logo swap (`gimpex-overseas-logo-dark.png` vs `gimpex-overseas-logo-white.png`).
   - Active nav indicator uses clean underline accent rather than heavy grey pill boxes.
@@ -122,7 +126,10 @@ Loaded via `next/font/google` in [src/app/layout.tsx](file:///c:/Projects/Gimpex
   - Variants: `.btn-lime` (`--lime` / `--ink`), `.btn-ink` (`--ink` / `#fff`), `.btn-white` (`--white` / `--ink`), `.btn-ghost` (white translucent hairline on dark heroes), `.btn-line` (`1px solid var(--line)`).
   - Tactile active press `scale(0.985)`, hover lift `-1px` with directional arrow translation `3px`. Zero neon outer glow.
 - **Filter Tabs (`.tabs` / `.tab`):**
-  - Sharp rectangular tabs (`var(--r-m)` `6px` radius), `1px solid var(--line)` inactive, `--green` (`#0E1726`) active state with white label. Single-row horizontal touch-scroll cleanly enabled below `640px` without scrollbars.
+  - Sharp rectangular tabs (`var(--r-m)` `6px` radius), `1px solid var(--line)` inactive, `--green` (`#151B4C`) active state with white label. Single-row horizontal touch-scroll cleanly enabled below `640px` without scrollbars.
+- **Footer & Map Embed (`.ft`, `.mapcard`):**
+  - Dark Cobalt (`#151B4C`) footer surface with white logo plate, `--lime-bright` (`#F7CB68`) section headers and icons, and `>= 0.72` alpha secondary copy (`CIN` omitted from bottom bar).
+  - Embedded OpenStreetMap uses a scroll-safe click-to-zoom shield (`.mapcard-shield`) defaulting to `pointer-events: none` until clicked/activated, re-locking on `mouseLeave`, `Escape`, or `Done`.
 - **Product Cards & Specification Views:**
   - Structured white (`#FFFFFF`) card with `1px solid var(--line)`, recessed `var(--bg-2)` top media frame, and crisp spec/action footer below.
   - Avoid decorating cards with `border-left` colored accent stripes.

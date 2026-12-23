@@ -43,7 +43,7 @@ export const JsonLd: React.FC = () => {
           "addressCountry": "IN"
         },
         "telephone": siteConfig.contact.phoneRaw,
-        "openingHours": "Mo-Sa 08:00-17:30",
+        "openingHours": "Mo-Sa 10:00-18:30",
         "priceRange": "$$$$"
       }
     ]

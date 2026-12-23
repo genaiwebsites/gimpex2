@@ -42,18 +42,18 @@ const THEMES: ThemeSpec[] = [
   {
     id: "indigo",
     shortName: "Cobalt",
-    name: "Logo Cobalt & Precision Copper",
+    name: "Logo Cobalt & Satin Gold",
     origin: "Drawn from Gimpex Gear Mark",
     rationale:
-      "Anchored directly by your logo gear's deep cobalt indigo, paired with warm machined copper for mechanical bearing prestige and crisp blueprint contrast.",
-    darkHex: "#151942",
-    accentHex: "#EE8838",
-    surfaceHex: "#F5F7FB",
+      "Anchored directly by your logo gear's royal cobalt (#29339B / #151B4C) across light accents, borders, and dark frames, paired with satin gold on key CTAs.",
+    darkHex: "#151B4C",
+    accentHex: "#EBB042",
+    surfaceHex: "#F6F8FC",
     swatches: [
-      { label: "Gear Cobalt", hex: "#151942" },
-      { label: "Blueprint", hex: "#F5F7FB" },
-      { label: "Card", hex: "#FFFFFF" },
-      { label: "Copper", hex: "#EE8838" },
+      { label: "Deep Cobalt", hex: "#151B4C" },
+      { label: "Royal Cobalt", hex: "#29339B" },
+      { label: "Canvas", hex: "#F6F8FC" },
+      { label: "Satin Gold", hex: "#EBB042" },
     ],
   },
   {

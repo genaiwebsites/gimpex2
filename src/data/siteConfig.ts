@@ -24,7 +24,7 @@ export const siteConfig = {
     phoneRaw: "+919903221141",
     landlines: ["+91 33 2283 5429", "+91 33 2283 5430"],
     email: "gimpexcalcutta@gmail.com",
-    hours: "Monday–Saturday, 08:00–17:30 IST",
+    hours: "Monday–Saturday, 10:00–18:30 IST",
   },
   stats: {
     // Source: Gimpex corporate profile (2026): commenced 1995; 66 major clients;
