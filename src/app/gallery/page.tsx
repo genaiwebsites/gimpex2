@@ -17,12 +17,13 @@ export default function GalleryPage() {
       <section className="pbanner">
         <div className="pbanner-card imgbox rv in relative">
           <ImageWithFallback
-            src="/images/banners/gimpex-fabrication-bay.jpg"
-            alt="Precision machined stainless-steel tea dryer drums and helical grooved rollers in fabrication bay"
+            src="/images/banners/gimpex-kolkata-engineering-archive-hero.jpg"
+            alt="Precision stainless-steel CTC roller segment, brass tea grading sieves, black CTC and Orthodox tea tasting bowls, and export trophy on dark Burma teak"
             fill
             priority
             unoptimized
-            sizes="(max-width: 1280px) 100vw, 1280px"
+            style={{ objectPosition: "center 65%" }}
+            sizes="(max-width: 1280px) 100vw, 1440px"
           />
           <div className="pbanner-blur-layer" aria-hidden="true" />
           <div className="pbanner-in">

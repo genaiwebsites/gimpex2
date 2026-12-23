@@ -16,12 +16,13 @@ export default function ClientsPage() {
       <section className="pbanner">
         <div className="pbanner-card imgbox rv in relative">
           <ImageWithFallback
-            src="/images/banners/gimpex-clients-estates-hero.jpg"
-            alt="Commercial steel tea processing factory complex with loading containers surrounded by twilight highland tea estate terraces"
+            src="/images/banners/gimpex-indian-tea-estate-clients-hero.jpg"
+            alt="Indian tea estate slopes in morning mist with leaf pluckers carrying bamboo baskets below a heritage corrugated tea factory"
             fill
             priority
             unoptimized
-            sizes="(max-width: 1280px) 100vw, 1280px"
+            style={{ objectPosition: "center 58%" }}
+            sizes="(max-width: 1280px) 100vw, 1440px"
           />
           <div className="pbanner-blur-layer" aria-hidden="true" />
           <div className="pbanner-in">

@@ -16,11 +16,12 @@ export default function ProductsPage() {
       <section className="pbanner">
         <div className="pbanner-card imgbox rv in relative">
           <ImageWithFallback
-            src="/images/factory/gimpex-processing-line-4k.jpg"
-            alt="Stainless-steel rotary tea drying and processing line with overhead ducting and operator control console"
+            src="/images/banners/gimpex-assam-ctc-tea-line-hero.jpg"
+            alt="Senior Indian tea plant engineer inspecting modern brushed stainless-steel and obsidian-navy CTC multi-roller machines processing fresh green tea dhool"
             fill
             priority
             unoptimized
+            style={{ objectPosition: "center 54%" }}
             sizes="(max-width: 1280px) 100vw, 1440px"
           />
           <div className="pbanner-blur-layer" aria-hidden="true" />

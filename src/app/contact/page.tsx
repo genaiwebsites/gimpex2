@@ -19,12 +19,13 @@ export default function ContactPage() {
       <section className="pbanner">
         <div className="pbanner-card imgbox rv in relative">
           <ImageWithFallback
-            src="/images/banners/gimpex-export-dispatch-bay.jpg"
-            alt="Industrial export timber shipping crates and dispatch bay with port cranes"
+            src="/images/banners/gimpex-kolkata-engineering-desk-hero.jpg"
+            alt="Kolkata heritage engineering desk with unrolled tea factory floor-plan blueprints, vernier caliper, steaming tea cup, and louvered teak windows at dusk"
             fill
             priority
             unoptimized
-            sizes="(max-width: 1280px) 100vw, 1280px"
+            style={{ objectPosition: "center 62%" }}
+            sizes="(max-width: 1280px) 100vw, 1440px"
           />
           <div className="pbanner-blur-layer" aria-hidden="true" />
           <div className="pbanner-in">
