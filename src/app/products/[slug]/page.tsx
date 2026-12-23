@@ -74,11 +74,6 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                       objectPosition: "center",
                     }}
                   />
-                  <div className="pd-image-badge">
-                    <span className="badge-code">{product.code}</span>
-                    <span className="badge-dot" />
-                    <span className="badge-label">Machinery Specification</span>
-                  </div>
                 </div>
               ) : (
                 <>
@@ -101,7 +96,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                 Stage: {product.stageName.toLowerCase()}
               </span>
 
-              <h1 style={{ marginTop: "14px", fontSize: "clamp(32px, 4.2vw, 52px)" }}>
+              <h1 className="pd-title">
                 {product.name}{" "}
                 <em style={{ fontStyle: "normal", color: "var(--grey)" }}>
                   {product.code}

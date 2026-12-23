@@ -32,14 +32,14 @@ const config: Config = {
         mono: ["var(--font-jetbrains-mono)", "monospace"],
       },
       borderRadius: {
-        's': '12px',
-        'm': '18px',
-        'l': '26px',
-        'x': '34px',
+        's': 'var(--r-s)',
+        'm': 'var(--r-m)',
+        'l': 'var(--r-l)',
+        'x': 'var(--r-x)',
       },
       boxShadow: {
-        'card': '0 1px 2px rgba(12,31,22,.04), 0 12px 32px rgba(12,31,22,.06)',
-        'card-hover': '0 2px 4px rgba(12,31,22,.05), 0 22px 48px rgba(12,31,22,.11)',
+        'card': 'var(--sh)',
+        'card-hover': 'var(--sh-h)',
       },
       animation: {
         marquee: 'mq 42s linear infinite',

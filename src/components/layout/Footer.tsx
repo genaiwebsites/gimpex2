@@ -114,7 +114,6 @@ export const Footer: React.FC = () => {
 
         <div className="ft-bot">
           <span>© {currentYear} {siteConfig.name}</span>
-          <span className="ft-cin">CIN {siteConfig.cin}</span>
           <div className="ft-soc">
             <a
               href={siteConfig.socialLinks.linkedin}

@@ -175,12 +175,12 @@ export const ExportRoutes: React.FC = () => {
 
                 {/* Kolkata HQ Hub */}
                 <g transform="translate(140, 180)">
-                  <circle cx="0" cy="0" r="22" fill="none" stroke="rgba(232,141,20,0.35)" strokeWidth="1">
+                  <circle cx="0" cy="0" r="22" fill="none" stroke="rgba(236,168,56,0.35)" strokeWidth="1">
                     <animate attributeName="r" values="8;32" dur="3s" repeatCount="indefinite" />
                     <animate attributeName="opacity" values="0.85;0" dur="3s" repeatCount="indefinite" />
                   </circle>
-                  <circle cx="0" cy="0" r="9" fill="rgba(232,141,20,0.28)" />
-                  <circle cx="0" cy="0" r="5" fill="#E88D14" />
+                  <circle cx="0" cy="0" r="9" fill="rgba(236,168,56,0.28)" />
+                  <circle cx="0" cy="0" r="5" fill="var(--lime)" />
                   <text
                     x="0"
                     y="24"
@@ -188,7 +188,7 @@ export const ExportRoutes: React.FC = () => {
                     fontFamily="var(--font-jetbrains-mono), monospace"
                     fontSize="10.5"
                     fontWeight="600"
-                    fill="#F5B041"
+                    fill="var(--lime-bright)"
                     letterSpacing="0.1em"
                   >
                     KOLKATA HQ

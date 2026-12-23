@@ -18,10 +18,8 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, className }) 
       data-cats={product.categories.join(",")}
     >
       <div className="pcard-fig">
-        <span className="tagl">{product.code}</span>
-
         {product.image ? (
-          /* Real machine photo */
+          /* Real machine photo without overlay tags */
           <div
             style={{
               position: "absolute",
@@ -42,48 +40,43 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, className }) 
               }}
               className="pcard-img"
             />
-            {/* Subtle gradient overlay so code tag and arrow remain legible */}
-            <div
-              aria-hidden="true"
-              style={{
-                position: "absolute",
-                inset: 0,
-                background:
-                  "linear-gradient(180deg, rgba(0,0,0,0.28) 0%, rgba(0,0,0,0.04) 50%, rgba(0,0,0,0.18) 100%)",
-              }}
-            />
           </div>
         ) : (
           /* Fallback: styled placeholder with product code */
-          <div
-            style={{
-              position: "absolute",
-              inset: 0,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              background: "var(--ink)",
-              borderRadius: "inherit",
-            }}
-          >
-            <span
+          <>
+            <span className="tagl">{product.code}</span>
+            <div
               style={{
-                fontFamily: "var(--font-jetbrains-mono), monospace",
-                fontSize: "clamp(11px, 1.5vw, 14px)",
-                letterSpacing: "0.12em",
-                color: "var(--grey)",
-                opacity: 0.5,
+                position: "absolute",
+                inset: 0,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                background: "var(--ink)",
+                borderRadius: "inherit",
               }}
             >
-              {product.dimensionText}
-            </span>
-          </div>
+              <span
+                style={{
+                  fontFamily: "var(--font-jetbrains-mono), monospace",
+                  fontSize: "clamp(11px, 1.5vw, 14px)",
+                  letterSpacing: "0.12em",
+                  color: "var(--grey)",
+                  opacity: 0.5,
+                }}
+              >
+                {product.dimensionText}
+              </span>
+            </div>
+          </>
         )}
       </div>
 
       <div className="pcard-bd">
         <div className="meta">
-          <span className="meta-stage">{product.stageName}</span>
+          <span className="meta-stage">
+            {product.stageName} · {product.code}
+          </span>
           <span className="meta-badge">{product.badge}</span>
         </div>
         <h3>{product.name}</h3>
