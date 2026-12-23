@@ -16,7 +16,26 @@
 
 ## 2. Color Palette & Semantic Roles
 
-All UI surfaces use a single **Obsidian Steel & Burnished Gold** system anchored on cool slate-tinted neutrals and deep navy-steel (`#0E1726`). **Maximum one accent color family (Burnished Gold / Amber).**
+The design system encodes **three documented brand palettes** rooted in Gimpex's official logo mark (`cobalt-indigo gear` + `botanical pine wordmark`) and tea-machinery export sector. All surfaces, overlays, shadows, SVG maps, blueprint strokes, and interactive states inherit dynamically from these semantic CSS tokens with `>= 5.4:1` WCAG AA text contrast across every pair.
+
+**Current Production Theme (`indigo` — Locked Default, Theme Switcher Disabled):**
+
+### Palette 1 (`indigo` — Active Default): Logo Cobalt & Precision Copper
+- **Origin & Rationale:** Sampled directly from the cobalt-indigo gear icon in `gimpex-overseas-logo-dark.png`, paired with machined copper tones evoking precision bearing fittings and hot rotary drying metal.
+- **Core Tokens:**
+  - Studio Surface `--bg`: `#F5F7FB` (Blueprint Chalk) | `--bg-2`: `#EAEFF7` | `--white`: `#FFFFFF`
+  - Text Ink `--ink`: `#0E122B` (`17.17:1` on `--bg`) | `--grey`: `#485170` (`7.29:1` on `--bg`)
+  - Dark Frame `--green`: `#151942` (Deep Logo Cobalt) | `--green-2`: `#212763` | `--muted-dark`: `#8B95B8` (`5.67:1` on `--green`)
+  - Accent Copper `--lime`: `#EE8838` (`7.2:1` with `--ink` CTA) | Hero Display `--lime-bright`: `#FFA559` (`8.63:1` on `--green`) | Light Ochre-Copper `--accent-text`: `#9A3C07` (`6.48:1` on `--bg`)
+  - Borders `--line`: `#DAE0EC` | `--line-hover`: `#B4BED6`
+
+### Palette 2 (`blue` — Alternate): Obsidian Steel & Burnished Gold
+- **Origin & Rationale:** Classic industrial steel-navy machinery aesthetic paired with Star Export House gold awards.
+- **Core Tokens:** `--bg: #F6F7F8`, `--bg-2: #ECEFF3`, `--ink: #0C121C`, `--green: #0E1726`, `--green-2: #17243A`, `--lime: #ECA838`, `--lime-bright: #F4BA54`, `--accent-text: #925607`, `--grey: #4E5B6E`, `--muted-dark: #7C90A6`, `--line: #DCE1E8`.
+
+### Palette 3 (`estate` — Alternate): Assam Botanical Pine & Harvest Brass
+- **Origin & Rationale:** Derived from the dark botanical pine lettering of the Gimpex wordmark and Assam estate tea shoots paired with heritage brass.
+- **Core Tokens:** `--bg: #F4F7F5`, `--bg-2: #E7EEEC`, `--ink: #0B1B15`, `--green: #0F261D`, `--green-2: #193B2E`, `--lime: #E6AE3C`, `--lime-bright: #F4C964`, `--accent-text: #7A5205`, `--grey: #465952`, `--muted-dark: #859E94`, `--line: #D6E1DD`.
 
 ### Surface & Ink Tokens (`:root` / `[data-theme="blue"]`)
 | Token | Visual Name | Hex / Value | Functional Role |

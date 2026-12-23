@@ -175,11 +175,11 @@ export const ExportRoutes: React.FC = () => {
 
                 {/* Kolkata HQ Hub */}
                 <g transform="translate(140, 180)">
-                  <circle cx="0" cy="0" r="22" fill="none" stroke="rgba(236,168,56,0.35)" strokeWidth="1">
+                  <circle cx="0" cy="0" r="22" fill="none" stroke="var(--lime)" strokeOpacity="0.38" strokeWidth="1">
                     <animate attributeName="r" values="8;32" dur="3s" repeatCount="indefinite" />
                     <animate attributeName="opacity" values="0.85;0" dur="3s" repeatCount="indefinite" />
                   </circle>
-                  <circle cx="0" cy="0" r="9" fill="rgba(236,168,56,0.28)" />
+                  <circle cx="0" cy="0" r="9" fill="var(--lime)" fillOpacity="0.28" />
                   <circle cx="0" cy="0" r="5" fill="var(--lime)" />
                   <text
                     x="0"

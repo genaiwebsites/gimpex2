@@ -99,7 +99,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      data-theme="blue"
+      data-theme="indigo"
       suppressHydrationWarning
       className={`${sora.variable} ${dmSans.variable} ${jetbrainsMono.variable}`}
     >
