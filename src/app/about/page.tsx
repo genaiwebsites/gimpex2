@@ -1,6 +1,5 @@
 import React from "react";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { milestones } from "@/data/milestones";
 import { CtaBanner } from "@/components/ui/CtaBanner";
 import { MilestoneTimeline } from "@/components/about/MilestoneTimeline";
@@ -27,11 +26,6 @@ export default function AboutPage() {
           <div className="pbanner-blur-layer" aria-hidden="true" />
           <div className="pbanner-in">
             <div className="container">
-              <div className="crumb">
-                <Link href="/">Home</Link>
-                <span>/</span>
-                <span>About</span>
-              </div>
               <h1>
                 A Kolkata enterprise.
                 <br />

@@ -1,6 +1,5 @@
 import React from "react";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { ProductCatalogue } from "@/components/products/ProductCatalogue";
 import { CtaBanner } from "@/components/ui/CtaBanner";
 import { ImageWithFallback } from "@/components/ui/ImageWithFallback";
@@ -27,11 +26,6 @@ export default function ProductsPage() {
           <div className="pbanner-blur-layer" aria-hidden="true" />
           <div className="pbanner-in">
             <div className="container">
-              <div className="crumb">
-                <Link href="/">Home</Link>
-                <span>/</span>
-                <span>Products</span>
-              </div>
               <h1>
                 Seventeen machines.
                 <br />
